@@ -1,0 +1,16 @@
+# Xcode
+ios/PhantomMap.xcodeproj/xcuserdata/
+ios/PhantomMap.xcodeproj/project.xcworkspace/xcuserdata/
+ios/DerivedData/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Local / large scratch
+*.webm
+*.mov
+*.mp4
+!out/PhantomMap_Demo*.mp4
+tmp/

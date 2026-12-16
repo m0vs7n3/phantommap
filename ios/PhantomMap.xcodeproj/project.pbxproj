@@ -1,0 +1,423 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0FF24DFC1178CF1D99697643 /* PhantomMapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0585AD4B0CFCB2D4E824DCC /* PhantomMapApp.swift */; };
+		1D78BCBD3A0A7532EEFB07A1 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA941F9468E628AFE0AC4B9 /* Models.swift */; };
+		54AB899984978D1EEB7678B7 /* Exporters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F64C0FB0F8E838CF9B601A /* Exporters.swift */; };
+		8696DD0C79954B3F5C716C08 /* ScanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8931C84506B9E7F7CC629C76 /* ScanStore.swift */; };
+		98E24940B39AD9D412C35B34 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CB1038437691C768DB99824 /* ContentView.swift */; };
+		D183DDA654604C0782BF5908 /* PlanFusion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2C4B7DC4314C9B32232DB5 /* PlanFusion.swift */; };
+		DD7D52A7D8BBF91FFB6134CC /* ARCameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64C625655748D8DF9E52BC8 /* ARCameraView.swift */; };
+		F19BB6FC550A6C8423C7A3B9 /* PlanFusionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 898876FA48DA8CE98B88A248 /* PlanFusionTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		49743839972DFE517BD0D072 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B2142AD7889F14AE1A1F6709 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1314FB02663BF3184841125;
+			remoteInfo = PhantomMap;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0549FB608D32D7F73D57F8E0 /* PhantomMapTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhantomMapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		064B3BEBAA34726D18511889 /* PhantomMap.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PhantomMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		18F64C0FB0F8E838CF9B601A /* Exporters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exporters.swift; sourceTree = "<group>"; };
+		4CE67FC1C8646BD95677ED90 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5CB1038437691C768DB99824 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		8931C84506B9E7F7CC629C76 /* ScanStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanStore.swift; sourceTree = "<group>"; };
+		898876FA48DA8CE98B88A248 /* PlanFusionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanFusionTests.swift; sourceTree = "<group>"; };
+		AC2C4B7DC4314C9B32232DB5 /* PlanFusion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanFusion.swift; sourceTree = "<group>"; };
+		B0585AD4B0CFCB2D4E824DCC /* PhantomMapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhantomMapApp.swift; sourceTree = "<group>"; };
+		F64C625655748D8DF9E52BC8 /* ARCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARCameraView.swift; sourceTree = "<group>"; };
+		FCA941F9468E628AFE0AC4B9 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0E5A6FE1BFDA94E14A2CD991 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				064B3BEBAA34726D18511889 /* PhantomMap.app */,
+				0549FB608D32D7F73D57F8E0 /* PhantomMapTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		68995D12FA58549576C1F0C4 /* PhantomMap */ = {
+			isa = PBXGroup;
+			children = (
+				F64C625655748D8DF9E52BC8 /* ARCameraView.swift */,
+				5CB1038437691C768DB99824 /* ContentView.swift */,
+				18F64C0FB0F8E838CF9B601A /* Exporters.swift */,
+				4CE67FC1C8646BD95677ED90 /* Info.plist */,
+				FCA941F9468E628AFE0AC4B9 /* Models.swift */,
+				B0585AD4B0CFCB2D4E824DCC /* PhantomMapApp.swift */,
+				AC2C4B7DC4314C9B32232DB5 /* PlanFusion.swift */,
+				8931C84506B9E7F7CC629C76 /* ScanStore.swift */,
+			);
+			path = PhantomMap;
+			sourceTree = "<group>";
+		};
+		A60B16168B175B6B4693ECAC = {
+			isa = PBXGroup;
+			children = (
+				68995D12FA58549576C1F0C4 /* PhantomMap */,
+				B767499FE1D7BB5EB8DE095F /* PhantomMapTests */,
+				0E5A6FE1BFDA94E14A2CD991 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B767499FE1D7BB5EB8DE095F /* PhantomMapTests */ = {
+			isa = PBXGroup;
+			children = (
+				898876FA48DA8CE98B88A248 /* PlanFusionTests.swift */,
+			);
+			path = PhantomMapTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E1314FB02663BF3184841125 /* PhantomMap */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB825960296F03C1CAADEF85 /* Build configuration list for PBXNativeTarget "PhantomMap" */;
+			buildPhases = (
+				E4260F0F4E98BB04921F42B5 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhantomMap;
+			packageProductDependencies = (
+			);
+			productName = PhantomMap;
+			productReference = 064B3BEBAA34726D18511889 /* PhantomMap.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EF65AEC1136D4892967891BA /* PhantomMapTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6FC2CEB6DA84D4A8F6B1CCBF /* Build configuration list for PBXNativeTarget "PhantomMapTests" */;
+			buildPhases = (
+				2CAF03A4E5478037F40D81AB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				857F5B2C5E110C87CA9397EF /* PBXTargetDependency */,
+			);
+			name = PhantomMapTests;
+			packageProductDependencies = (
+			);
+			productName = PhantomMapTests;
+			productReference = 0549FB608D32D7F73D57F8E0 /* PhantomMapTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B2142AD7889F14AE1A1F6709 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					E1314FB02663BF3184841125 = {
+						DevelopmentTeam = QZF79SD4UY;
+						ProvisioningStyle = Automatic;
+					};
+					EF65AEC1136D4892967891BA = {
+						DevelopmentTeam = QZF79SD4UY;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 6C6DFB8D31F1D23BF6F6351E /* Build configuration list for PBXProject "PhantomMap" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A60B16168B175B6B4693ECAC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0E5A6FE1BFDA94E14A2CD991 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E1314FB02663BF3184841125 /* PhantomMap */,
+				EF65AEC1136D4892967891BA /* PhantomMapTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2CAF03A4E5478037F40D81AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F19BB6FC550A6C8423C7A3B9 /* PlanFusionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4260F0F4E98BB04921F42B5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD7D52A7D8BBF91FFB6134CC /* ARCameraView.swift in Sources */,
+				98E24940B39AD9D412C35B34 /* ContentView.swift in Sources */,
+				54AB899984978D1EEB7678B7 /* Exporters.swift in Sources */,
+				1D78BCBD3A0A7532EEFB07A1 /* Models.swift in Sources */,
+				0FF24DFC1178CF1D99697643 /* PhantomMapApp.swift in Sources */,
+				D183DDA654604C0782BF5908 /* PlanFusion.swift in Sources */,
+				8696DD0C79954B3F5C716C08 /* ScanStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		857F5B2C5E110C87CA9397EF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1314FB02663BF3184841125 /* PhantomMap */;
+			targetProxy = 49743839972DFE517BD0D072 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		516BEBE032FDCDDBB56EB549 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.johan.PhantomMapTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhantomMap.app/PhantomMap";
+			};
+			name = Release;
+		};
+		5D1F9B4439B354F9D11273B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PhantomMap/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cvfinals.stream3dcapture;
+				PRODUCT_NAME = PhantomMap;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		756D59044AA8651C5DE35741 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = QZF79SD4UY;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7905781EB6D4AF0D7F2C1B12 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.johan.PhantomMapTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhantomMap.app/PhantomMap";
+			};
+			name = Debug;
+		};
+		7A81725A5065BF1821B65CF8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PhantomMap/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cvfinals.stream3dcapture;
+				PRODUCT_NAME = PhantomMap;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D095E0E5144552F0FFD65C3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = QZF79SD4UY;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6C6DFB8D31F1D23BF6F6351E /* Build configuration list for PBXProject "PhantomMap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D095E0E5144552F0FFD65C3A /* Debug */,
+				756D59044AA8651C5DE35741 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6FC2CEB6DA84D4A8F6B1CCBF /* Build configuration list for PBXNativeTarget "PhantomMapTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7905781EB6D4AF0D7F2C1B12 /* Debug */,
+				516BEBE032FDCDDBB56EB549 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DB825960296F03C1CAADEF85 /* Build configuration list for PBXNativeTarget "PhantomMap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A81725A5065BF1821B65CF8 /* Debug */,
+				5D1F9B4439B354F9D11273B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B2142AD7889F14AE1A1F6709 /* Project object */;
+}

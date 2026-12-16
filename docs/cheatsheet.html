@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhantomMap — Defence Cheat Sheet</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:#101820;font-size:8.2pt;line-height:1.35;}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #101820;padding-bottom:5px;margin-bottom:8px;}
+  .brand{font-family:"IBM Plex Mono",Menlo,monospace;font-weight:800;letter-spacing:.12em;font-size:15pt;}
+  .brand span{color:#E86833;}
+  .meta{font-family:"IBM Plex Mono",Menlo,monospace;font-size:7.2pt;text-align:right;line-height:1.5;color:#4b5158;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  h2{font-size:9pt;margin:0 0 4px;padding-bottom:2px;border-bottom:1px solid #101820;font-weight:750;}
+  p{margin:0 0 4px;}
+  .mono{font-family:"IBM Plex Mono",Menlo,monospace;}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px;}
+  .b{border:1px solid #D8D2C6;background:#F2EDE2;padding:5px 6px;}
+  .b small{display:block;font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.2pt;letter-spacing:.07em;text-transform:uppercase;color:#5f666e;}
+  .b b{font-family:"IBM Plex Mono",Menlo,monospace;font-size:13pt;line-height:1.15;}
+  table{width:100%;border-collapse:collapse;font-size:7.5pt;margin-bottom:5px;}
+  td,th{border-bottom:1px solid #D8D2C6;padding:2.5px 3px;text-align:left;vertical-align:top;}
+  th{font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.5pt;text-transform:uppercase;letter-spacing:.05em;}
+  ul{margin:0 0 5px 13px;padding:0;}
+  li{margin-bottom:2.5px;}
+  .box{border-left:3px solid #E86833;background:#F2EDE2;padding:5px 7px;margin-bottom:6px;}
+  .box b{font-weight:700;}
+  .warn{border-left-color:#101820;}
+  .footer{margin-top:6px;border-top:1px solid #D8D2C6;padding-top:4px;font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.4pt;color:#6B7280;}
+  code{font-family:"IBM Plex Mono",Menlo,monospace;font-size:7pt;background:#EFEAE0;padding:0 2px;}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><div class="brand">PHANTOM<span>MAP</span> · DEFENCE CHEAT SHEET</div></div>
+  <div class="meta">Murod Olimjonov · 230782 · CS1-23<br>4-COV-10-413 · 17 Dec 2026</div>
+</div>
+
+<div class="grid">
+  <div>
+    <h2>THE ONE-LINER</h2>
+    <div class="box"><b>ARKit VIO gives metric scale without LiDAR. PhantomMap turns noisy vertical plane anchors into a clean live orthogonal wall graph on the phone, with no neural depth, no cloud. In simulation fusion cuts clutter sharply and improves median dimension error modestly; missing walls remain the bottleneck.</b></div>
+
+    <h2>NUMBERS TO REMEMBER · 72 SIMULATED SESSIONS</h2>
+    <div class="big">
+      <div class="b"><small>Dimension error mean / median</small><b>11.6/8.7 → 9.4/4.9 cm</b></div>
+      <div class="b"><small>Extra segments per session</small><b>4.82 → 0.79</b></div>
+      <div class="b"><small>Orientation error</small><b>1.51° → 0.50°</b></div>
+      <div class="b"><small>Wall coverage mean</small><b>58.6% → 60.8%</b></div>
+      <div class="b"><small>Corridors (stress)</small><b>18.0 → 15.8 cm</b></div>
+      <div class="b"><small>Dim error worse / better</small><b>22 worse / 50 better</b></div>
+    </div>
+    <table>
+      <tr><th>Metric</th><th>B0 raw</th><th>M2 fused</th></tr>
+      <tr><td>Extra segments / session</td><td>4.82</td><td>0.79</td></tr>
+      <tr><td>Segments predicted</td><td>8.1</td><td>4.1</td></tr>
+      <tr><td>Complete walls (≥80%)</td><td>17.0%</td><td>22.9%</td></tr>
+      <tr><td>Precision</td><td>91.8%</td><td>100%</td></tr>
+    </table>
+    <p class="mono" style="font-size:6.8pt;color:#5f666e">24 spaces × 3 runs = 72. 12 rect, 6 L, 6 corridor (stress: 18% missing walls). Anchors: 8–18% missing walls, 1.6–2.6° angle jitter, 2.2–3.5 cm offset jitter, 0–2 non-wall anchors. SIMULATION ONLY, not a phone capture.</p>
+
+    <h2>THRESHOLDS / PIPELINE</h2>
+    <ul>
+      <li><b>0.10 m</b> grid scale · <b>±0.15 m</b> offset cluster · gap <b>≤0.35 m</b> · min wall <b>0.45 m</b></li>
+      <li>Reject skew <b>&gt;15°</b> from axis, height <b>&lt;0.80 m</b>, bottom <b>&gt;0.60 m</b>; corner snap <b>≤0.45 m</b>, 2 passes</li>
+      <li>Axis: argmax Σ Lᵢ cos(4(φᵢ−θ)) over 0.5° steps in [0°,90°); re-estimated after rejection</li>
+      <li>Exports: <code>session.json</code> <code>plan.svg</code> <code>plan.dxf</code> <code>model.obj</code> <code>model.mtl</code>, all local</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>GAP IN ONE BREATH</h2>
+    <div class="box warn"><b>weScan's 3.0 cm "video, no LiDAR depth" figure was measured with camera tracking from LiDAR iPhones; its own footnote says non-LiDAR phones were not tested.</b> App Store: non-LiDAR records with rear camera, floor plan only. Closest research Rashid 2026 (MoGe-2 on non-LiDAR iPhones): dense depth fast, but 9.0% median frame-to-frame scale change; ARKit sees vertical wall in 25% sessions by 10 s, 67% by 60 s, 52/309 never.</div>
+
+    <h2>TOOLS: WHO RUNS WHERE</h2>
+    <table>
+      <tr><th>Tool</th><th>What / why not live</th></tr>
+      <tr><td><b>LingBot-Map</b></td><td>ECCV 2026 streaming transformer, ~20 FPS on CUDA/FlashInfer GPU; Map 2.0 base weights 4.63 GB, CC BY-NC 4.0, GCR checkpoint not public. Not on phone.</td></tr>
+      <tr><td><b>VGGT / DUSt3R</b></td><td>Offline GPU feed-forward 3D (views / pairs). Not live phone.</td></tr>
+      <tr><td><b>COLMAP / Meshroom / ODM</b></td><td>Offline SfM/MVS / photogrammetry. Batch, scale needs reference.</td></tr>
+      <tr><td><b>Brush / gsplat / Nerfstudio / SuGaR / 2DGS / SuperSplat</b></td><td>3DGS training/rendering/meshing; splats are not a metric wall graph or CAD.</td></tr>
+      <tr><td><b>MoGe-2</b></td><td>Monocular metric geometry, NeurIPS 2025 (MoGe: CVPR 2025), MIT; CoreML ports ~184–200 MB. Future prior on same grid.</td></tr>
+      <tr><td><b>ARKit</b></td><td>On-device VIO + planes. No dense depth without LiDAR. Actual capture backbone.</td></tr>
+    </table>
+
+    <h2>DEMO IN 60 SECONDS</h2>
+    <ul>
+      <li>Phone upright, centre of room, <b>TRACKING OK</b> → <b>START SCAN</b>.</li>
+      <li>Walk a slow loop 1.5–2 m from walls, 60–90 s, keep walls/corners in view. Grey dashed = raw, solid ink = fused, orange = walk path.</li>
+      <li><b>FINISH &amp; EXPORT</b> → <code>Documents/scans/&lt;id&gt;/</code> → pull with <code>devicectl device copy from</code>.</li>
+      <li>If ARKit fails in the room: say "plane discovery is the measured bottleneck" → play backup video.</li>
+    </ul>
+
+    <h2>TRICKY QUESTIONS</h2>
+    <ul>
+      <li><b>"Just ARKit + thresholds?"</b> "The claim is falsifiable: same anchors, extra segments 4.82→0.79, median dimension error 8.7→4.9 cm; 22/72 cases where dimension error got worse are reported."</li>
+      <li><b>"Why coverage only 60%?"</b> "Simulator removes 8–18% of walls and gives partial spans; fusion cleans, it cannot invent walls. Real ARKit discovery is likely slower."</li>
+      <li><b>"Why no neural depth?"</b> "MoGe-2 scale drifts 9% frame-to-frame; we measure the geometry-only floor first, then add the prior on the same grid."</li>
+      <li><b>"Is this 3 cm accurate?"</b> "No claim vs weScan or LiDAR. Simulation median 4.9 cm; device pilot is scheduled and reported separately."</li>
+      <li><b>"Your contribution?"</b> "Sole author: app, fusion algorithm, Python reference, simulator, evaluation, figures, documents."</li>
+    </ul>
+  </div>
+</div>
+<div class="footer">PhantomMap v1.0 · repo github.com/m0vs7n3/phantommap · Full answers: docs/DEFENCE_QA.md · Script: docs/PITCH_8MIN.md · Tools: docs/TOOLS.md · AI assistance disclosed; no weScan code/weights/assets used.</div>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhantomMap — A1 Poster</title>
+<style>
+  @page { size: 594mm 841mm; margin: 0; }
+  :root{ --ink:#101820; --night:#0B1218; --paper:#F2EDE2; --cream:#F7F3EA; --orange:#E86833; --teal:#1C7C7A; --muted:#6B7280; --rule:#D8D2C6; }
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{margin:0;padding:0;background:#fff;}
+  body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);}
+  .poster{width:594mm;height:841mm;position:relative;overflow:hidden;background:var(--paper);}
+  .mono{font-family:"IBM Plex Mono","SF Mono",Menlo,monospace;}
+
+  /* ---------- HERO ---------- */
+  .hero{height:178mm;position:relative;background:
+      radial-gradient(340mm 220mm at 84% 8%, rgba(232,104,51,.28), transparent 62%),
+      radial-gradient(260mm 200mm at 4% 100%, rgba(28,124,122,.20), transparent 65%),
+      var(--night);
+    color:var(--paper);padding:15mm 18mm 0;overflow:hidden;}
+  .hero .grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(242,237,226,.5) .3mm, transparent .3mm),linear-gradient(90deg, rgba(242,237,226,.5) .3mm, transparent .3mm);background-size:18mm 18mm;pointer-events:none;}
+  .hero .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+  .brand{font-family:"IBM Plex Mono",Menlo,monospace;font-weight:800;font-size:31pt;letter-spacing:.13em;line-height:1;}
+  .brand span{color:var(--orange);}
+  .brandsub{font-family:"IBM Plex Mono",Menlo,monospace;font-size:9.5pt;letter-spacing:.14em;color:rgba(242,237,226,.62);margin-top:3.5mm;text-transform:uppercase;}
+  .topright{text-align:right;font-family:"IBM Plex Mono",Menlo,monospace;font-size:9pt;line-height:1.65;color:rgba(242,237,226,.72);letter-spacing:.03em;}
+  .topright b{color:var(--paper);font-weight:700;}
+  .herogrid{display:grid;grid-template-columns:1fr 142mm;gap:12mm;margin-top:12mm;position:relative;z-index:2;align-items:start;}
+  h1{font-size:43pt;line-height:1.02;letter-spacing:-.028em;font-weight:800;margin:0;max-width:380mm;}
+  h1 em{font-style:normal;color:var(--orange);}
+  .herosub{font-size:14.5pt;line-height:1.36;color:rgba(242,237,226,.78);margin-top:4.5mm;max-width:350mm;font-weight:400;}
+  .herostats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(242,237,226,.2);border:1px solid rgba(242,237,226,.2);}
+  .hs{background:rgba(11,18,24,.86);padding:6mm 6mm 5.5mm;}
+  .hs small{display:block;font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.2pt;letter-spacing:.12em;color:rgba(242,237,226,.55);text-transform:uppercase;margin-bottom:2.2mm;}
+  .hs b{display:block;font-family:"IBM Plex Mono",Menlo,monospace;font-size:27pt;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--paper);}
+  .hs b span{color:var(--orange);font-size:15pt;letter-spacing:0;}
+  .hs.corner{background:var(--orange);color:#160a05;}
+  .hs.corner small,.hs.corner b{color:#160a05;}
+  .ribbon{position:absolute;left:18mm;bottom:27mm;display:flex;align-items:center;gap:5mm;font-family:"IBM Plex Mono",Menlo,monospace;font-size:9.6pt;letter-spacing:.04em;color:rgba(242,237,226,.78);z-index:2;}
+  .ribbon .r{display:flex;align-items:center;gap:2.4mm;}
+  .ribbon .r b{color:var(--orange);font-weight:700;font-size:8.4pt;letter-spacing:.1em;}
+  .ribbon .sep{color:rgba(242,237,226,.32);font-size:12pt;}
+  .ribbon .last{color:var(--paper);border:1px solid rgba(242,237,226,.25);padding:2mm 3mm;background:rgba(11,18,24,.55);}
+  .authorbar{position:absolute;left:18mm;right:18mm;bottom:0;height:17mm;border-top:1px solid rgba(242,237,226,.25);display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",Menlo,monospace;font-size:9.2pt;letter-spacing:.04em;color:rgba(242,237,226,.78);z-index:2;}
+  .authorbar b{color:var(--paper);}
+
+  /* ---------- BODY ---------- */
+  .body{height:612mm;padding:8mm 18mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;}
+  .col{display:flex;flex-direction:column;gap:6mm;min-width:0;}
+  .eyebrow{font-family:"IBM Plex Mono",Menlo,monospace;font-size:9.6pt;font-weight:700;letter-spacing:.15em;color:var(--orange);text-transform:uppercase;margin-bottom:1.6mm;}
+  h2{font-size:22pt;line-height:1.07;letter-spacing:-.02em;font-weight:750;margin:0 0 2.8mm;}
+  p{font-size:13.4pt;line-height:1.4;margin:0 0 2.8mm;text-align:left;}
+  p.small{font-size:11.2pt;line-height:1.4;color:#3b4148;}
+  .lead{font-size:13.8pt;font-weight:500;}
+  .card{background:var(--cream);border:1px solid var(--rule);padding:4.6mm 5mm;}
+  .gapbox{border-left:1.8mm solid var(--orange);background:var(--cream);padding:4mm 4.5mm 3.6mm;margin:2.5mm 0 3mm;}
+  .gapbox .q{font-size:13.6pt;line-height:1.36;font-style:italic;margin:0 0 1.4mm;}
+  .gapbox .src{font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.4pt;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;}
+  .statrow{display:flex;gap:2mm;margin:2mm 0 1mm;}
+  .mini{flex:1;border:1px solid var(--rule);background:#fff;padding:2.4mm 2.6mm;}
+  .mini small{display:block;font-family:"IBM Plex Mono",Menlo,monospace;font-size:7.2pt;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:1mm;}
+  .mini b{font-family:"IBM Plex Mono",Menlo,monospace;font-size:15pt;font-weight:700;line-height:1;}
+  .mini b i{font-style:normal;color:var(--orange);}
+  .rqbox{background:var(--ink);color:var(--paper);padding:5mm 5.5mm 4.6mm;}
+  .rqbox .tag{font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.2pt;letter-spacing:.14em;color:var(--orange);font-weight:700;display:block;margin-bottom:1.4mm;}
+  .rqbox p{font-size:13.2pt;line-height:1.36;color:var(--paper);margin:0 0 2.4mm;}
+  .rqbox p:last-child{margin:0;}
+  .rqbox b{color:#fff;}
+  .steps{display:flex;flex-direction:column;gap:0;}
+  .step{display:grid;grid-template-columns:17mm 1fr;gap:3mm;padding:3.2mm 0;border-bottom:1px solid var(--rule);align-items:start;}
+  .step:last-child{border-bottom:0;}
+  .step .n{font-family:"IBM Plex Mono",Menlo,monospace;font-size:22pt;font-weight:700;line-height:1;color:var(--orange);letter-spacing:-.04em;}
+  .step b{display:block;font-size:13.6pt;font-weight:750;margin-bottom:.8mm;}
+  .step span{display:block;font-size:11.8pt;line-height:1.37;color:#343a41;}
+  .tool-list{display:flex;flex-direction:column;gap:2.8mm;}
+  .tool{display:grid;grid-template-columns:37mm 1fr;gap:2.8mm;font-size:11.2pt;line-height:1.36;}
+  .tool b{font-family:"IBM Plex Mono",Menlo,monospace;font-size:9.2pt;letter-spacing:.01em;padding-top:.4mm;}
+  .tool span{color:#3a4047;}
+
+  /* evidence bars */
+  .metric{margin-bottom:4.2mm;}
+  .metric .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1mm;}
+  .metric .name{font-family:"IBM Plex Mono",Menlo,monospace;font-size:9.4pt;font-weight:700;letter-spacing:.09em;color:var(--ink);text-transform:uppercase;}
+  .metric .vals{font-family:"IBM Plex Mono",Menlo,monospace;font-size:9.4pt;color:var(--muted);}
+  .metric .vals b{color:var(--ink);font-size:12.6pt;}
+  .bars{display:flex;flex-direction:column;gap:1.4mm;}
+  .bar{height:5.6mm;display:flex;align-items:center;gap:2mm;font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.5pt;color:var(--muted);}
+  .bar .track{flex:1;height:5.6mm;background:rgba(16,24,32,.06);position:relative;}
+  .bar .fill{position:absolute;left:0;top:0;bottom:0;background:#B8B2A7;}
+  .bar.m2 .fill{background:var(--ink);}
+  .bar .val{width:18mm;text-align:right;color:var(--ink);font-weight:700;}
+  table{width:100%;border-collapse:collapse;font-size:10.4pt;line-height:1.3;margin-top:2mm;}
+  th{font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.3pt;letter-spacing:.08em;text-transform:uppercase;text-align:left;border-bottom:1.3px solid var(--ink);padding:1.6mm 1mm;vertical-align:bottom;}
+  td{border-bottom:1px solid var(--rule);padding:2.2mm 1mm;vertical-align:top;}
+  td.n,th.n{text-align:right;font-family:"IBM Plex Mono",Menlo,monospace;white-space:nowrap;}
+  tr.hi td{background:#F7F3EA;font-weight:700;}
+  .tcap{font-size:9.3pt;line-height:1.36;color:var(--muted);margin-top:1.8mm;}
+  .callout{border:1.2px solid var(--ink);background:#fff;padding:4.4mm 4.8mm;margin-top:1.5mm;}
+  .callout .tag{font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.5pt;letter-spacing:.13em;font-weight:700;color:var(--orange);display:block;margin-bottom:1.3mm;}
+  .callout p{font-size:12pt;line-height:1.4;margin:0;}
+  .fail{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:1.5mm;}
+  .fail .f{border:1px solid var(--rule);background:var(--cream);padding:3.6mm 3.8mm;}
+  .fail .f small{display:block;font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.0pt;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:1.2mm;}
+  .fail .f b{display:block;font-family:"IBM Plex Mono",Menlo,monospace;font-size:18.5pt;line-height:1;margin-bottom:1.4mm;}
+  .fail .f span{display:block;font-size:11pt;line-height:1.37;color:#343a41;}
+  ul.tight{margin:0 0 0 4.5mm;padding:0;}
+  ul.tight li{font-size:10.3pt;line-height:1.34;margin-bottom:1.5mm;}
+
+  /* plan panels */
+  .planfig{margin:0;}
+  .planfig img{display:block;width:100%;border:1px solid var(--rule);}
+  .figcap{font-size:9.7pt;line-height:1.37;color:var(--muted);margin-top:1.5mm;}
+  .figcap b{color:var(--ink);}
+
+  /* phone mockup */
+  .demo{display:grid;grid-template-columns:86mm 1fr;gap:5mm;align-items:start;}
+  .phone{width:86mm;height:186mm;border-radius:9mm;background:#0b0f14;border:1.2mm solid #2a2f36;box-shadow:inset 0 0 0 .6mm #000;position:relative;overflow:hidden;}
+  .phone .notch{position:absolute;top:2.2mm;left:50%;transform:translateX(-50%);width:20mm;height:4.6mm;border-radius:4mm;background:#000;z-index:5;}
+  .cam{height:84mm;position:relative;background:
+     linear-gradient(180deg, rgba(4,8,12,.35), rgba(4,8,12,.1) 45%, rgba(4,8,12,.55)),
+     repeating-linear-gradient(90deg, rgba(242,237,226,.10) 0 .3mm, transparent .3mm 13mm),
+     repeating-linear-gradient(0deg, rgba(242,237,226,.08) 0 .3mm, transparent .3mm 13mm),
+     radial-gradient(70mm 50mm at 30% 20%, #33556a, transparent 70%),
+     linear-gradient(160deg, #243b4a, #101a22 60%, #2a2622);}
+  .cam .word{position:absolute;left:4mm;top:10mm;font-family:"IBM Plex Mono",Menlo,monospace;font-size:8pt;font-weight:800;letter-spacing:.12em;color:#F2EDE2;}
+  .cam .word span{color:var(--orange);}
+  .cam .chip{position:absolute;right:3.5mm;top:9.5mm;border:1px solid rgba(242,237,226,.35);padding:1.2mm 2mm;font-family:"IBM Plex Mono",Menlo,monospace;font-size:5.4pt;letter-spacing:.08em;color:#F2EDE2;background:rgba(0,0,0,.35);}
+  .cam .chip i{display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#4ADE80;margin-right:1.2mm;}
+  .cam .scanline{position:absolute;left:11mm;right:11mm;top:33mm;height:28mm;border:1px solid rgba(242,237,226,.35);}
+  .cam .scanline:before,.cam .scanline:after{content:"";position:absolute;background:rgba(242,237,226,.5);}
+  .cam .scanline:before{left:50%;top:-6mm;bottom:-6mm;width:1px;}
+  .cam .scanline:after{top:50%;left:-6mm;right:-6mm;height:1px;}
+  .cam .hint{position:absolute;left:4mm;right:4mm;bottom:4mm;font-family:"IBM Plex Mono",Menlo,monospace;font-size:5.4pt;letter-spacing:.06em;color:rgba(242,237,226,.76);}
+  .sheetui{background:var(--paper);border-top:1mm solid var(--orange);height:101mm;padding:3.4mm 3.2mm 0;}
+  .sheetui .row{display:flex;justify-content:space-between;align-items:baseline;font-family:"IBM Plex Mono",Menlo,monospace;font-size:5.9pt;letter-spacing:.08em;font-weight:700;}
+  .sheetui .row .o{color:var(--orange);}
+  .sheetui .plan{background:var(--cream);border:1px solid var(--rule);height:50mm;margin-top:2.2mm;position:relative;overflow:hidden;}
+  .sheetui .plan{display:flex;align-items:center;justify-content:center;}
+  .sheetui .plan img{width:100%;height:100%;object-fit:contain;display:block;}
+  .sheetui .legend{display:flex;gap:2mm;align-items:center;font-family:"IBM Plex Mono",Menlo,monospace;font-size:5.3pt;color:#4b5158;margin-top:1.8mm;letter-spacing:.03em;}
+  .sheetui .legend i{display:inline-block;vertical-align:middle;margin-right:1mm;}
+  .sheetui .btn{margin-top:3mm;background:var(--orange);color:#160a05;text-align:center;font-family:"IBM Plex Mono",Menlo,monospace;font-size:6.2pt;font-weight:800;letter-spacing:.09em;padding:2.3mm 0;}
+  .mocklabel{font-family:"IBM Plex Mono",Menlo,monospace;font-size:7.2pt;letter-spacing:.08em;color:var(--muted);margin-top:1.2mm;text-align:center;text-transform:uppercase;}
+  .demotext p{font-size:11.6pt;line-height:1.4;margin-bottom:2.6mm;}
+  .demotext .kbd{font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.8pt;background:#fff;border:1px solid var(--rule);padding:.6mm 1.4mm;}
+  .qrrow{display:flex;gap:3.5mm;align-items:center;margin-top:2mm;}
+  .qrrow img{width:28mm;height:28mm;background:var(--paper);padding:1mm;border:1px solid var(--rule);}
+  .qrrow .qt{font-family:"IBM Plex Mono",Menlo,monospace;font-size:8.8pt;line-height:1.45;color:var(--ink);}
+  .qrrow .qt b{display:block;font-size:9pt;letter-spacing:.02em;}
+  .qrrow .qt span{color:var(--muted);}
+
+  /* ---------- FOOTER ---------- */
+  .footer{position:absolute;left:0;right:0;bottom:0;height:51mm;background:var(--ink);color:var(--paper);padding:6mm 18mm 0;display:grid;grid-template-columns:1fr 178mm 64mm;gap:9mm;align-items:start;}
+  .footer .fh{font-family:"IBM Plex Mono",Menlo,monospace;font-size:7.4pt;letter-spacing:.14em;color:var(--orange);font-weight:700;margin-bottom:1.6mm;}
+  .footer .refs{font-size:7.5pt;line-height:1.4;color:rgba(242,237,226,.76);}
+  .footer .refs b{color:var(--paper);font-weight:600;}
+  .footer .meta{font-size:8pt;line-height:1.43;color:rgba(242,237,226,.76);}
+  .footer .meta b{color:var(--paper);}
+  .footer .right{text-align:right;font-family:"IBM Plex Mono",Menlo,monospace;font-size:7.4pt;line-height:1.6;color:rgba(242,237,226,.68);}
+  .footer .right b{display:block;font-size:11pt;color:var(--paper);letter-spacing:.02em;margin-bottom:1mm;}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="grid"></div>
+    <div class="top">
+      <div>
+        <div class="brand">PHANTOM<span>MAP</span></div>
+        <div class="brandsub">LiDAR-free metric floor plans · on-device ARKit prototype</div>
+      </div>
+      <div class="topright">
+        <b>Murod Olimjonov · 230782</b><br>
+        CS1-23 · 4-COV-10-413 · Fall 2026–2027<br>
+        Lecturer: Ibragim Atadjanov<br>
+        Final defence · 17 December 2026
+      </div>
+    </div>
+    <div class="herogrid">
+      <div>
+        <h1>A live metric floor plan from a phone with <em>no LiDAR.</em></h1>
+        <div class="herosub">ARKit visual-inertial poses and vertical plane anchors, fused into an orthogonal wall graph while you walk. No depth sensor. No neural depth model. No cloud.</div>
+      </div>
+      <div class="herostats">
+        <div class="hs corner"><small>Median dimension error</small><b>4.9 <span>cm</span></b></div>
+        <div class="hs"><small>Extra segments / session</small><b>0.79 <span>from 4.82</span></b></div>
+        <div class="hs"><small>Simulated sessions</small><b>72</b></div>
+        <div class="hs"><small>Walls found from raw anchors</small><b>60.8 <span>% coverage</span></b></div>
+      </div>
+    </div>
+    <div class="ribbon">
+      <div class="r"><b>01</b> ARKit VIO + vertical plane anchors</div><div class="sep">→</div>
+      <div class="r"><b>02</b> project anchors to floor footprints</div><div class="sep">→</div>
+      <div class="r"><b>03</b> reject · cluster · merge · snap</div><div class="sep">→</div>
+      <div class="r last"><b>04</b> live plan + JSON / SVG / DXF / OBJ</div>
+    </div>
+    <div class="authorbar">
+      <div><b>Evidence:</b> controlled simulation, 24 synthetic spaces × 3 runs. Device pilot protocol separate; no real-phone numbers are merged into these results.</div>
+      <div><b>github.com/m0vs7n3/phantommap</b></div>
+    </div>
+  </header>
+
+  <!-- ================= BODY ================= -->
+  <main class="body">
+
+    <!-- ========== COLUMN 1 ========== -->
+    <section class="col">
+      <div>
+        <div class="eyebrow">01 / The gap</div>
+        <h2>“No LiDAR” is claimed. Non-LiDAR phones are not tested.</h2>
+        <p>weScan reports a <b>3.0 cm median</b> for its video mode over 1,000 floors and 2,757 laser readings. Its own accuracy footnote says the video model was tested with <b>camera tracking from LiDAR iPhones</b>, and phones without LiDAR were not tested. Its App Store text says non-LiDAR devices record with the rear camera and get a floor plan only.</p>
+        <div class="gapbox">
+          <div class="q">“The video model is new. It was tested with camera tracking from LiDAR iPhones; phones without LiDAR have not been tested yet.”</div>
+          <div class="src">weScan accuracy page, footnote 03 · accessed 17 Dec 2026</div>
+        </div>
+        <div class="statrow">
+          <div class="mini"><small>Vendor video claim</small><b>3.0 <i>cm</i></b></div>
+          <div class="mini"><small>ARKit wall seen by 10 s / 60 s</small><b>25 / 67<i>%</i></b></div>
+          <div class="mini"><small>MoGe-2 frame-to-frame scale change</small><b>9.0<i>%</i></b></div>
+        </div>
+        <p style="margin-top:2.4mm">On a non-LiDAR iPhone, ARKit gives metric VIO poses, sparse feature points and plane anchors, but no dense depth. The closest research (Rashid, arXiv 2611.18679, 2026) runs MoGe-2 on device and gets dense depth fast, but frame-to-frame scale still changes by a <b>median 9.0%</b> and ARKit shows a vertical wall in only <b>25%</b> of sessions by 10 s and <b>67%</b> by 60 s.</p>
+      </div>
+
+      <div>
+        <div class="eyebrow">02 / Question &amp; hypothesis</div>
+        <div class="rqbox">
+          <span class="tag">RESEARCH QUESTION</span>
+          <p>Can ARKit VIO and vertical plane anchors yield a <b>live metric floor plan</b> on a non-LiDAR phone, and does grid + Manhattan fusion improve it over raw anchors?</p>
+          <span class="tag" style="margin-top:2.5mm">HYPOTHESIS</span>
+          <p>Clustering collinear anchors on a 0.10 m grid, merging gaps ≤0.35 m and snapping to the dominant room axes <b>reduces clutter and orientation error</b> versus raw footprints while keeping or improving dimension error.</p>
+        </div>
+        <p class="small" style="margin-top:2mm"><b>Support:</b> M2 dimension error ≤ B0 (or within 2 cm) and lower clutter/orientation error. <b>Refute:</b> M2 dimension error &gt;5 cm worse than B0, or coverage &lt;80% of B0.</p>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:2mm">Candidate contributions</div>
+        <div class="tool-list">
+          <div class="tool"><b>01 On-device</b><span>Clean-room SwiftUI + ARKit prototype for a genuinely non-LiDAR phone; five local exports.</span></div>
+          <div class="tool"><b>02 Fusion</b><span>Grid-scale Manhattan wall-graph extraction with the raw-anchor baseline from the same capture.</span></div>
+          <div class="tool"><b>03 Evidence</b><span>72-session controlled simulation, Swift unit tests and a separate tape-measured phone protocol.</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">03 / How it works · on the phone</div>
+        <div class="steps">
+          <div class="step"><div class="n">01</div><div><b>Capture</b><span>ARKit world tracking, vertical + horizontal planes. Each vertical anchor’s boundary projects to a floor-plane wall footprint with a height range.</span></div></div>
+          <div class="step"><div class="n">02</div><div><b>Reject non-walls</b><span>Drop anchors skewed &gt;15° from the room axis, shorter than 0.80 m, or floating &gt;0.60 m above the floor. Re-estimate the axis on kept anchors.</span></div></div>
+          <div class="step"><div class="n">03</div><div><b>Fuse evidence</b><span>Rotate to the dominant axis mod 90°; cluster wall offsets within ±0.15 m; merge collinear runs across gaps ≤0.35 m; keep runs ≥0.45 m.</span></div></div>
+          <div class="step"><div class="n">04</div><div><b>Snap &amp; export</b><span>Pull endpoints to perpendicular walls within 0.45 m. Live Canvas + JSON, SVG, DXF, planar OBJ/MTL. No cloud, no images stored.</span></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">04 / How we score it</div>
+        <div class="card">
+          <div class="tool-list">
+            <div class="tool"><b>Dimension error</b><span>Mean absolute error of plan extents along room axes vs ground truth, in cm.</span></div>
+            <div class="tool"><b>Extra segments</b><span>Predicted segments minus ground-truth walls covered to ≥50%; captures duplicates and clutter.</span></div>
+            <div class="tool"><b>Orientation</b><span>Mean angle deviation of matched segments from their ground-truth wall.</span></div>
+            <div class="tool"><b>Coverage</b><span>Share of each ground-truth wall within 0.25 m of a predicted segment, averaged over walls.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">05 / Why not the bigger tools?</div>
+        <div class="card">
+          <div class="tool-list">
+            <div class="tool"><b>LingBot-Map</b><span>ECCV 2026 streaming transformer, ~20 FPS at 518×378, but CUDA/FlashInfer GPU. Map 2.0 base weights 4.63 GB, CC BY-NC 4.0; GCR checkpoint not public.</span></div>
+            <div class="tool"><b>VGGT / DUSt3R</b><span>Feed-forward 3D from views or pairs, offline GPU. Strong ceiling, not a live phone runtime.</span></div>
+            <div class="tool"><b>COLMAP / Meshroom</b><span>Offline SfM/MVS photogrammetry. No phone live path; scale needs a reference.</span></div>
+            <div class="tool"><b>Brush / gsplat / SuGaR / 2DGS</b><span>Gaussian-splat training, rendering and meshing. A splat is not a metric wall graph or CAD plan.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COLUMN 2 ========== -->
+    <section class="col">
+      <div>
+        <div class="eyebrow">05 / Evidence · controlled simulation</div>
+        <h2>Fusion removes clutter. Discovery limits accuracy.</h2>
+        <p>24 synthetic spaces × 3 runs = <b>72 sessions</b>: 12 rectangular rooms, 6 L-shaped rooms, 6 narrow corridors (held-out stress, 18% missing walls). Anchors are partial with 8–18% walls missing, 1.6–2.6° angle jitter, 2.2–3.5 cm offset jitter and non-wall anchors. Both methods see the <b>same anchors</b>.</p>
+      </div>
+
+      <div class="metric">
+        <div class="top"><span class="name">Dimension error · mean / median</span><span class="vals">B0 raw 11.6 / 8.7 → <b>M2 9.4 / 4.9 cm</b></span></div>
+        <div class="bars">
+          <div class="bar"><span>B0</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">11.6 cm</span></div>
+          <div class="bar m2"><span>M2</span><div class="track"><div class="fill" style="width:81%"></div></div><span class="val">9.4 cm</span></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="top"><span class="name">Extra segments per session</span><span class="vals">B0 4.82 → <b>M2 0.79 · −84%</b></span></div>
+        <div class="bars">
+          <div class="bar"><span>B0</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">4.82</span></div>
+          <div class="bar m2"><span>M2</span><div class="track"><div class="fill" style="width:16.4%"></div></div><span class="val">0.79</span></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="top"><span class="name">Orientation error · matched walls</span><span class="vals">B0 1.51° → <b>M2 0.50°</b></span></div>
+        <div class="bars">
+          <div class="bar"><span>B0</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">1.51°</span></div>
+          <div class="bar m2"><span>M2</span><div class="track"><div class="fill" style="width:33.1%"></div></div><span class="val">0.50°</span></div>
+        </div>
+      </div>
+      <div class="metric">
+        <div class="top"><span class="name">Wall coverage · mean</span><span class="vals">B0 58.6% → <b>M2 60.8%</b></span></div>
+        <div class="bars">
+          <div class="bar"><span>B0</span><div class="track"><div class="fill" style="width:96.4%"></div></div><span class="val">58.6%</span></div>
+          <div class="bar m2"><span>M2</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">60.8%</span></div>
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Metric · 72 sessions</th><th class="n">B0 raw</th><th class="n">M2 fused</th><th class="n">Δ</th></tr>
+        <tr><td>Dimension error, mean (cm)</td><td class="n">11.6</td><td class="n">9.4</td><td class="n">−2.2</td></tr>
+        <tr><td>Dimension error, median (cm)</td><td class="n">8.7</td><td class="n">4.9</td><td class="n">−3.8</td></tr>
+        <tr class="hi"><td>Extra segments / session</td><td class="n">4.82</td><td class="n">0.79</td><td class="n">−4.03</td></tr>
+        <tr><td>Segments predicted</td><td class="n">8.1</td><td class="n">4.1</td><td class="n">−4.0</td></tr>
+        <tr><td>Orientation error (deg)</td><td class="n">1.51</td><td class="n">0.50</td><td class="n">−1.01</td></tr>
+        <tr><td>Complete walls (≥80%)</td><td class="n">17.0%</td><td class="n">22.9%</td><td class="n">+5.9 pp</td></tr>
+        <tr><td>Coverage, mean</td><td class="n">58.6%</td><td class="n">60.8%</td><td class="n">+2.2 pp</td></tr>
+        <tr><td>Precision</td><td class="n">91.8%</td><td class="n">100%</td><td class="n">+8.2 pp</td></tr>
+      </table>
+      <div class="tcap"><b>Table 1.</b> M2 better dimension error in 50/72 sessions, equal 0, worse 22. Extra segments lower in 72/72; orientation lower in 71/72.</div>
+
+      <div class="callout">
+        <span class="tag">EVIDENCE BOUNDARY</span>
+        <p>These are <b>simulated</b> anchors, not a phone capture. The simulator tests the fusion logic under controlled missing walls, jitter and clutter. It cannot reproduce ARKit’s real lighting, texture, drift or plane-discovery delays. A three-space, two-run device pilot is specified in the repo and reported separately; no device numbers are mixed into the table.</p>
+      </div>
+
+      <div>
+        <div class="eyebrow">06 / Failure case &amp; limits</div>
+        <div class="fail">
+          <div class="f"><small>Corridors · held-out stress</small><b>18.0 → 15.8 cm</b><span>vs 10.0→7.9 rectangular and 8.3→5.9 L-shaped. Missing short walls + long thin geometry.</span></div>
+          <div class="f"><small>Dimension error worse</small><b>22 / 72</b><span>Raw clutter can land near the true extent; dropping a low anchor can shrink a partial bbox.</span></div>
+          <div class="f"><small>Coverage lower than B0</small><b>40 / 72</b><span>Raw clutter within 0.25 m counts as covered wall. Fusion removes it; gap closing raises the mean only slightly.</span></div>
+          <div class="f"><small>Coverage ceiling</small><b>~60%</b><span>Fusion cannot invent walls ARKit never observed. Discovery, not cleaning, is the bottleneck.</span></div>
+        </div>
+        <p class="small" style="margin-top:2.2mm"><b>Assumptions:</b> Manhattan-like rooms; half-walls &lt;0.80 m and diagonal walls &gt;15° are rejected; no doors/rooms/multi-floor; planar OBJ, not a dense mesh. <b>Next:</b> MoGe-2 depth prior on the same grid; VGGT / LingBot-Map offline reference; space-clustered bootstrap; real rooms.</p>
+      </div>
+
+      <div class="card" style="padding:4.4mm 4.8mm">
+        <div class="eyebrow" style="margin-bottom:2mm">What the evidence says</div>
+        <p style="font-size:12.2pt;margin-bottom:2mm"><b>Supported in simulation:</b> fusion collapses fragments and outliers into one wall per surface (extra segments 4.82→0.79), removes tilt (1.51°→0.50°) and improves median dimension error (8.7→4.9 cm).</p>
+        <p style="font-size:12.2pt;margin:0 0 2mm"><b>Not supported:</b> that fusion recovers missing walls (coverage 58.6→60.8% only), that it wins every session (22/72 worse dimension error), or that it matches LiDAR / weScan accuracy. A real-phone pilot is still required for those claims.</p>
+      </div>
+
+      <div class="card" style="padding:4.4mm 4.8mm">
+        <div class="eyebrow" style="margin-bottom:2mm">Threats to validity</div>
+        <p class="small" style="margin:0 0 1.8mm"><b>The simulator is ours.</b> Noise parameters are grounded in qualitative ARKit behaviour and the scale drift reported by Rashid, not fitted to real ARKit telemetry. Real anchors split, merge, slide and vanish; that may make the rejection rules look better than they are on a phone.</p>
+        <p class="small" style="margin:0"><b>Not 72 independent rooms.</b> 24 spaces × 3 seeded runs; no significance test. Bounding-box error ignores topology, and the 0.25 m coverage band lets raw clutter count as wall. A space-clustered bootstrap and wall-graph edit metric are future work.</p>
+      </div>
+    </section>
+
+    <!-- ========== COLUMN 3 ========== -->
+    <section class="col">
+      <div>
+        <div class="eyebrow">07 / Same anchors, two plans</div>
+        <h2>11 fragments in. 6 orthogonal walls out.</h2>
+        <div class="planfig">
+          <img src="../out/figures/poster_raw.svg" alt="Raw anchors plan">
+          <div class="figcap"><b>B0 · raw ARKit-style anchors.</b> 11 partial and skewed footprints; extra segments 7; dimension error 12.4 cm.</div>
+        </div>
+        <div class="planfig" style="margin-top:2.6mm">
+          <img src="../out/figures/poster_fused.svg" alt="Fused plan">
+          <div class="figcap"><b>M2 · PhantomMap fusion.</b> Same 11 anchors become 6 orthogonal walls; extra segments 2; dimension error 7.1 cm. Teal dotted = ground truth. Partial walls remain where anchors stopped.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">08 / Live demo &amp; outputs</div>
+        <div class="demo">
+          <div>
+            <div class="phone">
+              <div class="notch"></div>
+              <div class="cam">
+                <div class="word">PHANTOM<span>MAP</span></div>
+                <div class="chip"><i></i>TRACKING OK</div>
+                <div class="scanline"></div>
+                <div class="hint">WALK 1.5–2 m FROM WALLS · 60–90 s · KEEP CORNERS IN VIEW</div>
+              </div>
+              <div class="sheetui">
+                <div class="row"><span class="o">LIVE PLAN</span><span>4 WALLS · 00:40</span></div>
+                <div class="plan"><img src="../out/figures/poster_fused.svg" alt="Plan panel"></div>
+                <div class="legend"><span><i style="width:4mm;height:1.1mm;background:#101820"></i>fused</span><span><i style="width:4mm;border-top:.5mm dashed #6B7280"></i>raw anchor</span><span><i style="width:4mm;height:.6mm;background:#E86833"></i>walk path</span></div>
+                <div class="btn">FINISH &amp; EXPORT</div>
+              </div>
+            </div>
+            <div class="mocklabel">UI mockup · synthetic replay plan</div>
+          </div>
+          <div class="demotext">
+            <p><b>One scan, five outputs:</b> <span class="kbd">session.json</span> <span class="kbd">plan.svg</span> <span class="kbd">plan.dxf</span> <span class="kbd">model.obj</span> <span class="kbd">model.mtl</span>.</p>
+            <p>Grey dashes are raw ARKit anchors; solid ink is the fused plan; orange is the walked path. Tracking state, wall count and time are live. All files stay on the phone; no image is uploaded or saved by the app.</p>
+            <p><b>Reproduce:</b> <span class="kbd">python3 tools/simulate_eval.py</span>, then <span class="kbd">make_figures.py</span>. Three Swift unit tests cover fragment collapse, outlier rejection and empty input.</p>
+            <div class="qrrow">
+              <img src="../out/figures/qr_repo.svg" alt="Repo QR">
+              <div class="qt"><b>Code · data · paper</b><span>github.com/m0vs7n3/phantommap</span><span>README: build, capture, evaluate.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:2mm">09 / Device pilot · separate evidence</div>
+        <p style="font-size:11.6pt;margin-bottom:2mm">The app and protocol are ready for a real-phone pilot: <b>3 spaces</b> (two rooms + one corridor or low-texture space) × <b>2 runs</b> × 60–90 s, tape-measured width/depth/height, pulled locally with <code>devicectl</code> and scored by <code>tools/device_eval.py</code>.</p>
+        <p style="font-size:11.6pt;margin:0">Device numbers are kept out of the simulation table until collected. The protocol is in <code>docs/CAPTURE_GUIDE.md</code>; the morning capture output slots into the same raw-vs-fused comparison.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div>
+      <div class="fh">SELECTED REFERENCES</div>
+      <div class="refs">
+        <b>[1]</b> M. Rashid. Shared Mobile AR Without Depth Sensors from Monocular Point Maps. arXiv:2611.18679, 2026. &nbsp;
+        <b>[2]</b> L.-Z. Chen et al. LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction. ECCV 2026 Oral. arXiv:2604.14141. &nbsp;
+        <b>[3]</b> J. Wang et al. VGGT: Visual Geometry Grounded Transformer. CVPR 2025, Best Paper. &nbsp;
+        <b>[4]</b> G. Baruch et al. ARKitScenes. NeurIPS 2021 Datasets &amp; Benchmarks. &nbsp;
+        <b>[5]</b> weScan B.V. How accurate is weScan? Online accuracy report, 2026. wescan.io/en/accuracy (accessed 17 Dec 2026).
+      </div>
+    </div>
+    <div class="meta">
+      <div class="fh">AUTHORSHIP &amp; DISCLOSURE</div>
+      <b>Sole author: Murod Olimjonov · 230782 · CS1-23.</b> Built the ARKit app, fusion algorithm, Python reference, simulation, evaluation and all figures. No teammate contributions. <b>No weScan code, weights or assets are used.</b> AI coding and editing assistance was used; all sources, numbers and code paths were checked against the repository and cited pages. <b>Course:</b> Computer Vision 4-COV-10-413 · Lecturer Ibragim Atadjanov · 17 Dec 2026.
+    </div>
+    <div class="right">
+      <b>PHANTOMMAP</b>
+      arxiv 2611.18679 · 2604.14141<br>
+      sim seed 20261217 · v1.0<br>
+      <span style="color:var(--orange)">■</span> simulation evidence only
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhantomMap — synthetic session replay</title>
+<style>
+  :root{
+    --ink:#101820; --paper:#F2EDE2; --orange:#E86A33; --teal:#1C7C7A;
+    --muted:#6B7280; --night:#0B1218; --line:rgba(242,237,226,.16);
+    --mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
+    --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--night);color:var(--paper);font-family:var(--sans)}
+  .stage{display:grid;grid-template-columns:minmax(280px,380px) 1fr;min-height:100vh}
+  .side{padding:44px 36px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;background:
+    radial-gradient(800px 400px at -10% 0%, rgba(232,106,51,.16), transparent 60%), var(--night)}
+  .brand{font-family:var(--mono);font-weight:800;font-size:26px;letter-spacing:.14em}
+  .brand span{color:var(--orange)}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,237,226,.55);line-height:1.7}
+  h1{font-size:36px;line-height:1.02;letter-spacing:-.02em;margin:0;font-weight:650}
+  h1 em{font-style:normal;color:var(--orange)}
+  .note{font-size:14px;line-height:1.55;color:rgba(242,237,226,.72);max-width:300px}
+  .badge{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:7px 10px;border:1px solid rgba(232,106,51,.6);color:#ffb38f;background:rgba(232,106,51,.08)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:auto}
+  .stat{background:var(--night);padding:16px 14px}
+  .stat b{display:block;font-family:var(--mono);font-size:28px;font-weight:600;letter-spacing:-.03em}
+  .stat small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:rgba(242,237,226,.5);margin-bottom:8px;text-transform:uppercase}
+  .main{display:flex;flex-direction:column;justify-content:center;padding:32px 44px;gap:18px;background:
+    radial-gradient(1000px 600px at 80% 20%, rgba(28,124,122,.10), transparent 60%), #0d161e}
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:rgba(242,237,226,.55)}
+  .sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 24px 80px rgba(0,0,0,.5);overflow:hidden;position:relative}
+  .sheethead{display:flex;justify-content:space-between;align-items:baseline;padding:18px 22px 12px;border-top:5px solid var(--orange)}
+  .sheethead .t{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.13em;color:var(--ink)}
+  .sheethead .s{font-family:var(--mono);font-size:11px;color:rgba(16,24,32,.6)}
+  canvas{display:block;width:100%;aspect-ratio:16/10;background:var(--paper)}
+  .sheetfoot{display:flex;gap:20px;align-items:center;padding:12px 22px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:rgba(16,24,32,.64);border-top:1px solid rgba(16,24,32,.1);flex-wrap:wrap}
+  .key{display:inline-flex;align-items:center;gap:7px}
+  .sw{display:inline-block;width:22px;height:4px;background:var(--ink)}
+  .sw.raw{height:0;border-top:2px dashed var(--muted);background:none}
+  .sw.path{height:2px;background:var(--orange)}
+  .phase{margin-left:auto;font-weight:700;color:var(--ink)}
+  .controls{display:flex;align-items:center;gap:12px}
+  button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--paper);background:transparent;border:1px solid rgba(242,237,226,.25);padding:11px 16px;cursor:pointer}
+  button.primary{background:var(--orange);border-color:var(--orange);color:#160a05}
+  button:hover{border-color:var(--paper)}
+  .bar{flex:1;height:3px;background:rgba(242,237,226,.14);position:relative;overflow:hidden}
+  .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--orange);display:block}
+  @media(max-width:900px){.stage{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:28px}.stats{margin-top:8px}.main{padding:22px}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <div>
+      <div class="brand">PHANTOM<span>MAP</span></div>
+      <div class="tag" style="margin-top:8px">LiDAR-free phone floor plan · 230782</div>
+    </div>
+    <div>
+      <div class="badge" id="badge">SYNTHETIC REPLAY · NOT A PHONE CAPTURE</div>
+      <h1 style="margin-top:18px">Walk. Watch the walls <em>snap into place.</em></h1>
+      <p class="note">ARKit VIO gives metric scale without LiDAR. Vertical plane anchors are partial and noisy; PhantomMap fuses them on a 0.10 m grid and snaps the room to its dominant axes, live.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Elapsed</small><b id="clock">00:00</b></div>
+      <div class="stat"><small>Fused walls</small><b id="walls">0</b></div>
+      <div class="stat"><small>Raw anchors</small><b id="raw">0</b></div>
+      <div class="stat"><small>Room axis</small><b id="axis">—</b></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><span>SESSION REPLAY / R03 / 44 s LOOP</span><span>0.10 m GRID · MANHATTAN FUSION</span></div>
+    <div class="sheet">
+      <div class="sheethead"><span class="t" id="sheetTitle">LIVE PLAN</span><span class="s" id="phase">Looking for walls</span></div>
+      <canvas id="c" width="1600" height="1000"></canvas>
+      <div class="sheetfoot">
+        <span class="key"><i class="sw"></i>FUSED WALL</span>
+        <span class="key"><i class="sw raw"></i>RAW ARKIT ANCHOR</span>
+        <span class="key"><i class="sw path"></i>WALK PATH</span>
+        <span class="phase">GRID 0.10 m · AXIS <span id="axis2">—</span></span>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="primary" id="play">PAUSE</button>
+      <button id="restart">RESTART</button>
+      <div class="bar"><i id="prog"></i></div>
+      <span id="tc" style="font-family:var(--mono);font-size:11px;color:rgba(242,237,226,.6);min-width:92px;text-align:right">00:00 / 00:44</span>
+    </div>
+  </main>
+</div>
+<script>
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+let data, t = 0, playing = true, last = performance.now();
+const INK='#101820', PAPER='#F2EDE2', ORANGE='#E86A33', TEAL='#1C7C7A', MUTED='#6B7280';
+fetch('./demo_session.json').then(r=>r.json()).then(d=>{ data=d; setup(); requestAnimationFrame(loop); });
+function setup(){
+  document.getElementById('badge').textContent = data.label.toUpperCase() + ' · NOT A PHONE CAPTURE';
+  document.getElementById('sheetTitle').textContent = 'SYNTHETIC LIVE PLAN / ' + data.space;
+  document.getElementById('sheetTitle').textContent = 'SYNTHETIC LIVE PLAN / ' + data.space;
+}
+function stepAt(time){
+  const steps=data.steps; let lo=0, hi=steps.length-1;
+  while(lo<hi){ const m=(lo+hi+1)>>1; if(steps[m].t<=time) lo=m; else hi=m-1; }
+  return steps[lo];
+}
+function fmt(s){ s=Math.max(0,Math.min(data.duration,s)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'); }
+function loop(now){
+  const dt=(now-last)/1000; last=now;
+  if(data && playing){ t += dt; if(t>=data.duration){ t=data.duration; playing=false; document.getElementById('play').textContent='REPLAY'; } }
+  if(data) draw();
+  requestAnimationFrame(loop);
+}
+function draw(){
+  const W=c.width, H=c.height, P=84;
+  const s=stepAt(t);
+  ctx.clearRect(0,0,W,H); ctx.fillStyle=PAPER; ctx.fillRect(0,0,W,H);
+  // bounds from bbox + pad
+  const w=data.bbox[0], d=data.bbox[1];
+  const minX=-0.6, maxX=w+0.6, minZ=-0.6, maxZ=d+0.6;
+  const sc=Math.min((W-2*P)/(maxX-minX),(H-2*P)/(maxZ-minZ));
+  const ox=(W-(maxX-minX)*sc)/2 - minX*sc, oz=(H-(maxZ-minZ)*sc)/2 - minZ*sc;
+  const X=x=>ox+x*sc, Z=z=>oz+z*sc;
+  // grid 0.5m
+  ctx.lineWidth=1;
+  for(let gx=Math.floor(minX*2)/2; gx<=maxX; gx+=0.5){ ctx.strokeStyle='rgba(16,24,32,.07)'; ctx.beginPath(); ctx.moveTo(X(gx),Z(minZ)); ctx.lineTo(X(gx),Z(maxZ)); ctx.stroke(); }
+  for(let gz=Math.floor(minZ*2)/2; gz<=maxZ; gz+=0.5){ ctx.strokeStyle='rgba(16,24,32,.07)'; ctx.beginPath(); ctx.moveTo(X(minX),Z(gz)); ctx.lineTo(X(maxX),Z(gz)); ctx.stroke(); }
+  // frame
+  ctx.strokeStyle='rgba(16,24,32,.18)'; ctx.strokeRect(24,24,W-48,H-48);
+  // observed halo around path (single soft stroke)
+  if(s.path.length>1){
+    ctx.save(); ctx.strokeStyle='rgba(28,124,122,.055)'; ctx.lineWidth=4.0*sc; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath(); ctx.moveTo(X(s.path[0].x),Z(s.path[0].z)); for(const p of s.path) ctx.lineTo(X(p.x),Z(p.z)); ctx.stroke(); ctx.restore();
+  }
+  // raw anchors
+  ctx.save(); ctx.setLineDash([11,9]); ctx.strokeStyle='rgba(107,114,128,.78)'; ctx.lineWidth=4; ctx.lineCap='butt';
+  for(const a of s.raw){ ctx.beginPath(); ctx.moveTo(X(a.ax),Z(a.az)); ctx.lineTo(X(a.bx),Z(a.bz)); ctx.stroke(); }
+  ctx.restore();
+  // walk path
+  if(s.path.length>1){ ctx.strokeStyle='rgba(232,106,51,.8)'; ctx.lineWidth=4; ctx.lineJoin='round'; ctx.beginPath(); ctx.moveTo(X(s.path[0].x),Z(s.path[0].z)); for(const p of s.path) ctx.lineTo(X(p.x),Z(p.z)); ctx.stroke(); }
+  // fused walls
+  ctx.strokeStyle=INK; ctx.lineWidth=15; ctx.lineCap='square';
+  for(const a of s.fused){ ctx.beginPath(); ctx.moveTo(X(a.ax),Z(a.az)); ctx.lineTo(X(a.bx),Z(a.bz)); ctx.stroke(); }
+  // camera arrow
+  if(s.path.length>0){
+    const p=s.path[s.path.length-1], q=s.path[Math.max(0,s.path.length-9)];
+    let dx=p.x-q.x, dz=p.z-q.z; const L=Math.hypot(dx,dz)||1; dx/=L; dz/=L;
+    const cx=X(p.x), cz=Z(p.z), px=-dz, pz=dx, r=26;
+    ctx.fillStyle=ORANGE; ctx.strokeStyle=PAPER; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx+dx*r*1.25, cz+dz*r*1.25); ctx.lineTo(cx-dx*r*.75+px*r*.62, cz-dz*r*.75+pz*r*.62); ctx.lineTo(cx-dx*r*.75-px*r*.62, cz-dz*r*.75-pz*r*.62); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  // scale bar
+  ctx.strokeStyle=INK; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(W-260,H-58); ctx.lineTo(W-260+sc,H-58); ctx.stroke();
+  ctx.fillStyle=INK; ctx.font='600 19px ui-monospace,Menlo,monospace'; ctx.textAlign='center'; ctx.fillText('1 m', W-260+sc/2, H-72);
+  // north / title marks
+  ctx.textAlign='left'; ctx.fillStyle='rgba(16,24,32,.5)'; ctx.font='600 18px ui-monospace,Menlo,monospace';
+  ctx.fillText('WORLD XZ · METRES · ORIGIN AT SCAN START', 54, H-52);
+  // HUD
+  document.getElementById('clock').textContent=fmt(t);
+  document.getElementById('walls').textContent=s.fused.length;
+  document.getElementById('raw').textContent=s.raw.length;
+  const axis = s.raw.length? data.final_axis_deg.toFixed(1)+'°' : '—';
+  document.getElementById('axis').textContent=axis; document.getElementById('axis2').textContent=axis;
+  document.getElementById('bar')?.style.setProperty('width','0%');
+  document.getElementById('prog').style.width=(100*t/data.duration)+'%';
+  document.getElementById('tc').textContent=fmt(t)+' / '+fmt(data.duration);
+  const phase = s.fused.length===0 ? 'Looking for walls' : (s.raw.length < data.timed_anchors.length ? 'Fusing fragments' : 'Plan locked · 4 walls');
+  document.getElementById('phase').textContent=phase;
+}
+document.getElementById('play').onclick=()=>{ if(!data) return; if(t>=data.duration) t=0; playing=!playing; document.getElementById('play').textContent=playing?'PAUSE':'PLAY'; last=performance.now(); };
+document.getElementById('restart').onclick=()=>{ t=0; playing=true; last=performance.now(); document.getElementById('play').textContent='PAUSE'; };
+// poster/export helper: ?t=18 freezes at a time and exposes window.__ready
+const params=new URLSearchParams(location.search);
+if(params.has('t')){ playing=false; t=parseFloat(params.get('t')); document.getElementById('play').textContent='PLAY'; }
+</script>
+</body>
+</html>

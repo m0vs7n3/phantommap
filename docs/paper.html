@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhantomMap — Research Paper</title>
+<style>
+  @page { size: A4; margin: 17mm 17mm 18mm 17mm; }
+  :root{
+    --ink:#101820; --muted:#5f666e; --rule:#d8d2c6; --paper:#fbf9f4;
+    --orange:#d95822; --teal:#1C7C7A; --soft:#f2ede2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff;color:var(--ink);}
+  body{font-family:"Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:10.2pt;line-height:1.43;}
+  .paper{max-width:190mm;margin:0 auto;}
+  .kicker{font-family:"SF Mono",Menlo,monospace;font-size:7.6pt;letter-spacing:.13em;text-transform:uppercase;color:var(--orange);font-weight:700;}
+  h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:23pt;line-height:1.06;letter-spacing:-.025em;margin:5px 0 8px;font-weight:700;}
+  .sub{font-family:"Helvetica Neue",Arial,sans-serif;font-size:10pt;color:var(--muted);line-height:1.4;margin-bottom:10px;}
+  .byline{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:8px 0;margin:10px 0 12px;font-family:"SF Mono",Menlo,monospace;font-size:7.8pt;line-height:1.55;letter-spacing:.01em;}
+  .byline b{font-weight:700;}
+  .abstract{background:var(--soft);border-left:4px solid var(--orange);padding:12px 15px 11px;margin:0 0 13px;font-size:9.5pt;line-height:1.42;}
+  .abstract .lab{font-family:"SF Mono",Menlo,monospace;font-size:7.4pt;letter-spacing:.12em;font-weight:700;color:var(--orange);display:block;margin-bottom:4px;}
+  h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12pt;font-weight:700;letter-spacing:-.01em;margin:18px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--ink);}
+  h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:9.8pt;font-weight:700;margin:11px 0 3px;}
+  p{margin:0 0 6.5px;text-align:justify;hyphens:auto;}
+  .lead{font-size:10.5pt;}
+  ul,ol{margin:3px 0 7px 16px;padding:0;}
+  li{margin-bottom:3px;}
+  code{font-family:"SF Mono",Menlo,monospace;font-size:8.4pt;background:#f0ece2;padding:1px 3px;border-radius:2px;}
+  .columns2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .callout{border:1px solid var(--ink);padding:10px 12px;background:#fff;margin:9px 0 11px;}
+  .callout .lab{font-family:"SF Mono",Menlo,monospace;font-size:7.2pt;letter-spacing:.1em;font-weight:700;color:var(--orange);display:block;margin-bottom:4px;}
+  .quote{font-size:9.7pt;line-height:1.45;}
+  .quote b{font-weight:700;}
+  figure{margin:11px 0 13px;break-inside:avoid;}
+  figure img{width:100%;display:block;border:1px solid #e3ddd0;}
+  figcaption{font-size:8.2pt;line-height:1.38;color:var(--muted);margin-top:4px;}
+  figcaption b{color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:8pt;}
+  table{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;font-size:8pt;line-height:1.32;margin:5px 0 4px;}
+  th{text-align:left;font-weight:700;border-bottom:1.5px solid var(--ink);padding:4px 5px;vertical-align:bottom;}
+  td{border-bottom:1px solid var(--rule);padding:4px 5px;vertical-align:top;}
+  td.num,th.num{text-align:right;font-family:"SF Mono",Menlo,monospace;font-size:7.6pt;white-space:nowrap;}
+  tr.hi td{background:#f2ede2;font-weight:600;}
+  .tcap{font-size:8.1pt;color:var(--muted);line-height:1.36;margin:2px 0 11px;}
+  .tcap b{color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;font-size:8pt;}
+  .badge{display:inline-block;font-family:"SF Mono",Menlo,monospace;font-size:7pt;letter-spacing:.08em;font-weight:700;padding:2px 5px;border:1px solid var(--orange);color:var(--orange);margin-right:4px;vertical-align:1px;}
+  .badge.dark{border-color:var(--ink);color:var(--ink);}
+  .refs{font-size:8.7pt;line-height:1.38;}
+  .refs p{padding-left:20px;text-indent:-20px;margin-bottom:4px;text-align:left;}
+  .small{font-size:8.6pt;line-height:1.4;color:var(--muted);}
+  .two-fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .pagebreak{break-before:page;}
+  .avoid{break-inside:avoid;}
+  .footer-note{margin-top:12px;border-top:1px solid var(--rule);padding-top:7px;font-family:"SF Mono",Menlo,monospace;font-size:7.2pt;color:var(--muted);letter-spacing:.02em;}
+  .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 9px;}
+  .pill{font-family:"SF Mono",Menlo,monospace;font-size:7.4pt;padding:3px 7px;border:1px solid var(--rule);background:#fff;}
+</style>
+</head>
+<body>
+<div class="paper">
+
+<div class="kicker">Research paper · Computer Vision 4-COV-10-413 · Fall 2026–2027</div>
+<h1>PhantomMap: LiDAR-Free Metric Floor-Plan Sketching from ARKit Plane Anchors on a Non-LiDAR Phone</h1>
+<div class="sub">Live top-down mapping with visual-inertial tracking and grid-based Manhattan fusion, without a depth sensor, neural network or cloud backend</div>
+<div class="byline">
+  <div><b>Murod Olimjonov</b> · 230782 · CS1-23<br>Computer Vision final project · sole author</div>
+  <div><b>Lecturer:</b> Ibragim Atadjanov<br><b>Version:</b> 1.0 · 17 December 2026<br><b>Code:</b> github.com/m0vs7n3/phantommap</div>
+</div>
+
+<div class="abstract">
+  <span class="lab">Abstract</span>
+  Smartphone floor-plan scanners usually rely on LiDAR, and commercial "no-LiDAR" claims are difficult to audit: weScan's published 3.0 cm median for its video mode was measured with camera tracking from LiDAR iPhones, and its own footnote says phones without LiDAR have not been tested. On a non-LiDAR iPhone, ARKit supplies metric visual-inertial poses, sparse feature points and plane anchors, but no dense depth. We ask whether those partial, noisy anchors can be turned into a live metric floor plan on the device, and whether a small geometric fusion step improves the plan over raw anchors. PhantomMap is a SwiftUI/ARKit prototype that projects vertical plane anchors to the floor, accumulates them on a 0.10 m evidence grid, rejects non-wall anchors, clusters collinear evidence, merges gaps and snaps corners to the room's dominant orthogonal axes. The same capture yields the raw-anchor baseline and the fused plan, exported as JSON, SVG, DXF and a planar OBJ. In a controlled simulation of 24 spaces and 72 sessions, fusion reduced extra segments per session from 4.82 to 0.79 and orientation error from 1.51° to 0.50°, while median dimension error fell from 8.7 cm to 4.9 cm (mean 11.6 to 9.4 cm) and wall coverage rose from 58.6% to 60.8%. Corridors were the failure case (18.0 to 15.8 cm dimension error) and 22/72 sessions did not improve in dimension error. All quantitative evidence here is simulation; the phone pilot protocol is specified and reported separately. The study supports a narrow claim: geometry-only live metric planning is feasible on a non-LiDAR phone, and fusion mainly buys plan regularity, not missing-wall recovery.
+</div>
+
+<h2>1 · Introduction</h2>
+<p class="lead">A phone in the pocket is the cheapest indoor 3D sensor most people already own. The obstacle is that accurate metric floor plans have become synonymous with LiDAR: Apple's RoomPlan and most commercial scanners target LiDAR-equipped Pro devices, while non-LiDAR phones expose only visual-inertial tracking and sparse geometry through ARKit. The research question is not whether a learned 3D foundation model can reconstruct a room from many photographs. It is what can be done live, on a genuinely non-LiDAR phone, with the metric geometry the device already provides.</p>
+
+<p>The commercial reference point is weScan. Its public accuracy page reports a 3.0 cm median difference for a "Video, no LiDAR depth" mode over 1,000 floors and 2,757 laser readings [5]. The same page's footnote 03 states that the video model was tested with camera tracking from LiDAR iPhones and that phones without LiDAR have not been tested yet. The App Store description likewise says that on a device without LiDAR the app records with the rear camera and produces a floor plan only [6]. The product is real and the numbers are its own; the untested condition is the non-LiDAR phone. This is the gap PhantomMap addresses, without attempting to reproduce proprietary models or to claim 3 cm accuracy.</p>
+
+<p>On a non-LiDAR iPhone, ARKit's world tracking fuses camera features and inertial data to estimate a metric trajectory and to detect horizontal and vertical planes. The closest research, Rashid's 2026 preprint [1], runs the MoGe-2 monocular geometric model on every frame of non-LiDAR iPhones and fuses dense point maps. Across 309 device-sessions, dense depth appeared within a median 2.6 s, while ARKit reported a vertical wall plane in only 25% of sessions by 10 s and 67% by 60 s, and never in 52 of 309 sessions. Dense depth was fast, but frame-to-frame scale changed by a median 9.0% against 0.44% on LiDAR phones, widening walls. Neural depth is therefore not an automatic solution to a clean metric floor plan, and plane discovery is itself a bottleneck.</p>
+
+<p>We study the complementary, geometry-only route. PhantomMap takes exactly what ARKit gives a non-LiDAR phone, turns vertical plane anchors into wall footprints, and maintains a live 2D plan. Its fusion step estimates the room's dominant axis modulo 90°, rejects anchors that cannot be walls, merges fragmented and duplicate evidence, closes small gaps and snaps corners. The design makes a falsifiable claim: on the same anchors, fusion should reduce duplicate and non-wall segments and orientation error relative to raw ARKit footprints, while keeping or improving wall-dimension error. If it instead loses walls or distorts dimensions, the hypothesis fails. The prototype, the fusion rule, the simulation harness and the evaluation are the contribution; the app is the instrument that makes the claim testable on the phone.</p>
+
+<div class="pill-row">
+  <span class="pill">RQ · Can ARKit VIO + plane anchors yield a live metric plan on a non-LiDAR phone?</span>
+  <span class="pill">Hypothesis · grid + Manhattan fusion improves plan quality over raw footprints</span>
+  <span class="pill">Evidence · 72 controlled simulated sessions, plus a separate device-pilot protocol</span>
+</div>
+
+<h3>Scope revision from the midterm</h3>
+<p>The midterm proposal paired a bench-top endoscope phantom track with a phone track, using LingBot-Map as a shared streaming backend. No endoscope camera is available for the final project, and LingBot-Map requires a CUDA/FlashInfer GPU rather than a phone [2]. The final scope is therefore phone-only and on-device. This is a justified revision, recorded here rather than hidden: it keeps the phone half of the original question and replaces an unavailable cloud backend with the geometry the phone can actually compute.</p>
+
+<h2>2 · Related work</h2>
+<p><b>Commercial LiDAR-free scanning.</b> weScan's accuracy report [5] is the largest public laser-referenced evaluation we found: 1.5 cm median difference for LiDAR scans and 3.0 cm for its video model. Its own caveats distinguish that evidence from our setting: the video model used camera tracking from LiDAR iPhones, and non-LiDAR phones were untested. Its App Store listing [6] describes LiDAR scanning as the main path and non-LiDAR capture as rear-camera recording that gives a floor plan only. We treat the product as motivation and a reference point, not as a reproducible baseline. PhantomMap uses no weScan code, weights or assets.</p>
+
+<p><b>Non-LiDAR mobile geometry.</b> Rashid [1] is the closest research. MoGe-2 predicts a metric point map per frame; a shift along the optical axis is recovered from ARKit intrinsics and aligned across views in a persistent voxel map. The study is strong in scale (309 non-LiDAR sessions, 19 device models) but evaluates ARKit-derived proxies, contains no images in its telemetry, and focuses on occlusion, collision and shared AR frames rather than vector floor plans or tape-measured room dimensions. Its findings, especially slow vertical-plane discovery and 9% frame-to-frame scale change, directly shape our expectations: plane evidence is the scarce resource, and a geometric fusion step must be judged on how it handles partial walls. ARKitScenes [4] supplies a large LiDAR-iPad indoor benchmark, but its RGB-D acquisition assumes hardware our target device does not have. Neither study evaluates a live 2D wall graph from ARKit plane anchors against dimension ground truth.</p>
+
+<p><b>Offline and server-side reconstruction.</b> COLMAP [7] remains the standard SfM/MVS pipeline: offline bundle adjustment over image collections, accurate but not live, with no metric scale without a reference. Feed-forward models remove the optimisation: DUSt3R [8] predicts point maps for uncalibrated image pairs and aligns them globally; VGGT [3], CVPR 2025 Best Paper, predicts cameras, depth and point maps for one to hundreds of views in seconds on a CUDA GPU. LingBot-Map [2], ECCV 2026 Oral, makes the transformer causal with an anchor context, a local pose-reference window and a compressed trajectory memory, reaching about 20 FPS at 518×378 on GPU; it has no explicit loop closure and was not tested on endoscopy. Its public Map 2.0 base checkpoint is 4.63 GB, distributed under CC BY-NC 4.0 with CUDA/FlashInfer requirements, and the reconsolidation checkpoint behind its headline long-sequence gains is not included in the public release. These systems are stronger offline reconstructors but none runs live on a non-LiDAR phone. Gaussian-splatting tools (Brush, gsplat, Nerfstudio, SuGaR, 2DGS, SuperSplat) are a rendering/training stack; splats are not a metric wall graph [11].</p>
+
+<table>
+  <tr><th>System</th><th>Input / output</th><th>Where it runs</th><th>Relation to this work</th></tr>
+  <tr><td><b>weScan</b> (commercial, 2026) [5,6]</td><td>Phone capture → plans / reports</td><td>Proprietary iOS app + cloud</td><td>Closest product. 3.0 cm video claim tested with LiDAR tracking; non-LiDAR untested by its own note.</td></tr>
+  <tr><td><b>Rashid 2026</b> [1]</td><td>RGB + ARKit poses/intrinsics → dense voxel geometry</td><td>On-device (MoGe-2) + telemetry server</td><td>Closest research. Dense depth fast; 9% frame-to-frame scale drift; no vector floor plan.</td></tr>
+  <tr><td><b>LingBot-Map</b> (ECCV 2026) [2]</td><td>Video stream → poses + depth</td><td>CUDA/FlashInfer GPU</td><td>Midterm backend. 20 FPS at 518×378 on GPU, no loop closure; not on phone.</td></tr>
+  <tr><td><b>VGGT</b> (CVPR 2025) [3]</td><td>1–hundreds of views → cameras, depth, points</td><td>Offline GPU (1B params)</td><td>Feed-forward ceiling; not live on phone.</td></tr>
+  <tr><td><b>DUSt3R</b> (CVPR 2024) [8]</td><td>Uncalibrated pairs → point maps</td><td>Offline GPU</td><td>No intrinsics needed; non-commercial licence; not real-time.</td></tr>
+  <tr class="hi"><td><b>PhantomMap</b> (this work)</td><td>ARKit VIO + vertical plane anchors → live metric wall graph + exports</td><td>On-device, non-LiDAR iPhone</td><td>Geometry-only; same-capture raw baseline vs grid/Manhattan fusion; simulation evidence + device protocol.</td></tr>
+</table>
+<div class="tcap"><b>Table 1.</b> Positioning against the closest product, closest research and the main offline/server systems. Tool licences and runtimes are detailed in <code>docs/TOOLS.md</code>.</div>
+
+<h2>3 · Method</h2>
+<figure>
+  <img src="../out/figures/fig_system.svg" alt="PhantomMap pipeline">
+  <figcaption><b>Figure 1.</b> PhantomMap runs entirely on the phone. ARKit supplies VIO pose and vertical plane anchors; anchors are projected to the floor, fused on a grid-scale evidence representation, and rendered and exported as a vector plan. No LiDAR, neural depth or network call is used.</figcaption>
+</figure>
+
+<h3>3.1 Capture and anchor footprints</h3>
+<p>The app runs an <code>ARWorldTrackingConfiguration</code> with vertical and horizontal plane detection. At roughly 30 fps the AR session delegate receives the camera transform, tracking state and raw feature-point count. Horizontal planes are ignored for the wall graph. For every vertical <code>ARPlaneAnchor</code>, the boundary polygon is transformed into world coordinates. Projecting onto the floor plane collapses a rectangular wall patch to a segment; the farthest pair of projected vertices defines the footprint endpoints <span style="font-style:italic">(a<sub>x</sub>, a<sub>z</sub>)</span> and <span style="font-style:italic">(b<sub>x</sub>, b<sub>z</sub>)</span>, and the vertical extent gives <span style="font-style:italic">[minY, maxY]</span>. Anchors are updated in place by identifier. The trajectory is sampled when the camera moves more than 0.08 m. ARKit plane anchors are partial by nature: one physical wall can produce several overlapping anchors, anchors move as ARKit refines them, and furniture can produce non-wall vertical planes.</p>
+
+<h3>3.2 Raw baseline (B0)</h3>
+<p>The baseline consumes the same anchors with no post-processing. Each anchor footprint is a predicted segment. B0 therefore reflects exactly what ARKit's plane detector offers when drawn on a floor plan. It contains fragments, duplicates, orientation jitter and non-wall planes; it is the direct comparison that isolates fusion.</p>
+
+<h3>3.3 Grid-scale Manhattan fusion (M2)</h3>
+<p><b>Step 1, dominant room axis.</b> Let anchor <span style="font-style:italic">i</span> have length <span style="font-style:italic">L<sub>i</sub></span> and direction angle <span style="font-style:italic">φ<sub>i</sub></span> in the floor plane. We choose <span style="font-style:italic">θ*</span> maximising</p>
+<p style="text-align:center;font-style:italic;margin:2px 0 6px">S(θ) = Σ<sub>i</sub> L<sub>i</sub> cos(4(φ<sub>i</sub> − θ)), &nbsp; θ ∈ [0°, 90°),</p>
+<p>on a 0.5° grid. The factor 4 folds directions differing by 90° onto the same value, so both wall families vote for one room frame.</p>
+
+<p><b>Step 2, anchor rejection.</b> Anchors are discarded if their direction deviates by more than 15° from the nearest room axis, if their vertical extent is below 0.80 m, or if their bottom is more than 0.60 m above the floor. These rules remove diagonal furniture edges, low cabinet panels and floating planes while keeping wall-height patches that touch the floor. The axis is then re-estimated on the kept anchors so that rejected outliers cannot bias the frame.</p>
+
+<p><b>Step 3, rectification and clustering.</b> Coordinates are rotated into the room frame: <span style="font-style:italic">u = x cos θ* + z sin θ*</span>, <span style="font-style:italic">v = −x sin θ* + z cos θ*</span>. Each anchor is classified as a U-wall (runs along <span style="font-style:italic">u</span> at nearly constant <span style="font-style:italic">v</span>) or a V-wall (runs along <span style="font-style:italic">v</span> at nearly constant <span style="font-style:italic">u</span>). Anchors of the same class are sorted by normal coordinate and clustered greedily; an anchor joins a cluster if its normal coordinate is within 0.15 m of the cluster's length-weighted mean. This tolerance is 1.5 grid cells. The cluster line is the length-weighted mean normal; distances along the line retain full precision.</p>
+
+<p><b>Step 4, interval merge and gap closing.</b> Within each cluster, anchor intervals are merged when the gap is at most 0.35 m; three fragments with two small gaps collapse to one run. Runs shorter than 0.45 m are dropped. The gap threshold closes fragmentation gaps while leaving normal door widths (typically 0.7–0.9 m) open.</p>
+
+<p><b>Step 5, corner snapping.</b> An endpoint of a U-wall is moved to the line of a V-wall when that line lies within 0.45 m and the V-wall's interval spans the U-wall's line, within the same tolerance. The symmetric rule applies to V-walls. Two passes close room corners where ARKit stopped a plane a few centimetres short. Output segments are returned in world coordinates with their height range and support count.</p>
+
+<p><b>What M2 is not.</b> It does not extrapolate walls that were never observed, infer doors or rooms, or model curved walls. It is a deterministic geometric filter; there is no training and no learned parameter.</p>
+
+<h3>3.4 Live interface and exports</h3>
+<p>A SwiftUI Canvas redraws on a throttle of about 5 Hz, showing a 0.5 m grid, a soft teal corridor around the walked path, raw anchors as grey dashes, fused walls as solid ink segments, and the camera as an orange arrow. The header reports tracking state and wall count. Finishing a scan writes five files into <code>Documents/scans/&lt;session-id&gt;/</code>: <code>session.json</code> (raw anchors, fused segments, trajectory, timing and tracking stats), <code>plan.svg</code> (vector plan with legend and scale bar), <code>plan.dxf</code> (line entities in metres on layer <code>WALLS</code>), and <code>model.obj</code> with <code>model.mtl</code> (planar wall quads built from fused segments and their height ranges). All data stays local; the app stores no images and makes no network requests.</p>
+
+<h2>4 · Experimental setup</h2>
+<div class="callout">
+  <span class="lab">Evidence boundary</span>
+  <p style="margin:0" class="quote">Every number in Section 5 comes from a <b>controlled simulation</b>, not from a phone capture. The simulator exists because exact wall coordinates and controlled failures (missing walls, skew, clutter) are unavailable at scale in a one-day pilot. It tests the fusion rule, not ARKit's real-world behaviour. A separate device-pilot protocol (<code>docs/CAPTURE_GUIDE.md</code>) specifies three spaces, two runs each, tape measurements and the same metrics; device results are reported separately when collected and are never merged into the simulation table.</p>
+</div>
+
+<h3>4.1 Simulated spaces and anchors</h3>
+<p>We generate 24 synthetic spaces: 12 rectangular rooms with sides 3.2–6.2 m by 2.8–5.2 m, 6 L-shaped rooms with 5.2–7.8 m extents and a rectangular notch, and 6 narrow corridors 1.6–2.2 m wide by 4.6–7.2 m long. Each space is run 3 times with a seeded random generator (seed 20261217), giving 72 sessions. Rectangular and L-shaped rooms form the development set. Corridors are treated as a held-out stress set: they use a higher missing-wall probability (18% versus 8–10%) and larger jitter (2.6° angle, 3.5 cm offset). Fusion thresholds were fixed before inspecting corridor runs and were not tuned per space.</p>
+<p>For each ground-truth wall, an anchor count is drawn from {1, 2, 3} with probabilities 0.32, 0.46, 0.22. Each anchor covers a random sub-interval: 45–82% of the wall half the time and 28–55% otherwise. Offsets follow a per-wall bias plus Gaussian jitter (σ = 2.2 cm in rooms, 3.5 cm in corridors); orientation jitter is Gaussian (σ = 1.6° and 2.6°); endpoints jitter by 2.5 cm; vertical extent is 2.15–2.65 m starting near the floor. Walls are omitted entirely with probability 0.08 (rectangular), 0.10 (L-shaped) or 0.18 (corridor). Finally, 0–2 non-wall anchors are added per session: diagonal furniture edges with 28–62° skew and height 0.85–1.25 m, low panels 0.40–0.72 m tall, or floating planes starting 0.75–1.10 m above the floor. These emulate the failure modes the rejection rules target. The simulator is intentionally adversarial to planar clutter, which is a threat to external validity discussed in Section 6.</p>
+
+<h3>4.2 Metrics</h3>
+<p><b>Dimension error.</b> The plan's extents along the room axes are compared with the ground-truth bounding box; width error and depth error are absolute differences in centimetres, and dimension error is their mean. This measures true-scale usefulness for a floor plan, not wall-by-wall placement.</p>
+<p><b>Wall coverage and completeness.</b> For each ground-truth wall, we project predicted segments within 0.25 m of the wall line onto it and mark 1 cm bins. Coverage is the mean covered fraction over ground-truth walls. A wall is complete if coverage is at least 80%; completeness is the fraction of complete walls. The 0.25 m band is deliberately generous because sensor noise can push a wall line slightly, but it also lets clutter near a wall count for B0; this biases the comparison in favour of the baseline on coverage.</p>
+<p><b>Clutter and orientation.</b> A predicted segment is matched if the mean distance of seven sample points to the nearest ground-truth wall is at most 0.25 m. Extra segments = number of predicted segments minus the number of ground-truth walls covered to at least 50% (floored at zero). Orientation error is the mean angle deviation of matched predicted segments from their matching wall. Precision is matched segments divided by predicted segments. These metrics capture what a draughtsperson cares about: one clean wall per surface, aligned with its neighbours.</p>
+
+<h3>4.3 Support and refutation</h3>
+<p>The hypothesis is supported if M2's dimension error is no worse than B0 (or within 2 cm on mean) and its extra-segment and orientation errors are lower. It is refuted if M2's dimension error is more than 5 cm worse than B0 on average, or if its coverage falls below 80% of B0's. We report all paired outcomes, including sessions where M2 does worse. No significance test is claimed because the three runs per space are not independent spaces; a space-clustered bootstrap is left for follow-up.</p>
+
+<h3>4.4 Reproducibility</h3>
+<p>The reference fusion (<code>tools/phantommap_core.py</code>) uses only the Python standard library and mirrors the Swift implementation in <code>PlanFusion.swift</code>. Three Swift unit tests pass: fragment collapse to four walls, rejection of diagonal/low/floating anchors, and empty input. The simulation is rerun with <code>python3 tools/simulate_eval.py</code>; figures are generated from the JSON by <code>tools/make_figures.py</code>. The app compiles for the iOS simulator, and the fusion logic is identical on device.</p>
+
+<h2>5 · Results</h2>
+<figure>
+  <img src="../out/figures/fig_results.svg" alt="Main simulation results">
+  <figcaption><b>Figure 2.</b> Main simulation result over 24 synthetic spaces × 3 runs. Fusion strongly reduces structural clutter and orientation error; metric error improves modestly; coverage barely moves because missing walls cannot be recovered. All numbers are synthetic.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Metric (72 simulated sessions)</th><th class="num">B0 raw ARKit anchors</th><th class="num">M2 PhantomMap fusion</th><th class="num">Δ (M2 − B0)</th></tr>
+  <tr><td>Dimension error, mean (cm)</td><td class="num">11.6</td><td class="num">9.4</td><td class="num">−2.2</td></tr>
+  <tr><td>Dimension error, median (cm)</td><td class="num">8.7</td><td class="num">4.9</td><td class="num">−3.8</td></tr>
+  <tr><td>Width / depth error, mean (cm)</td><td class="num">11.2 / 11.9</td><td class="num">8.7 / 10.1</td><td class="num">−2.5 / −1.8</td></tr>
+  <tr><td>Wall coverage, mean</td><td class="num">58.6%</td><td class="num">60.8%</td><td class="num">+2.2 pp</td></tr>
+  <tr><td>Complete walls (≥80% covered)</td><td class="num">17.0%</td><td class="num">22.9%</td><td class="num">+5.9 pp</td></tr>
+  <tr class="hi"><td>Extra segments per session</td><td class="num">4.82</td><td class="num">0.79</td><td class="num">−4.03</td></tr>
+  <tr><td>Predicted segments per session</td><td class="num">8.1</td><td class="num">4.1</td><td class="num">−4.0</td></tr>
+  <tr><td>Orientation error, matched (deg)</td><td class="num">1.51</td><td class="num">0.50</td><td class="num">−1.01</td></tr>
+  <tr><td>Segment precision</td><td class="num">91.8%</td><td class="num">100.0%</td><td class="num">+8.2 pp</td></tr>
+</table>
+<div class="tcap"><b>Table 2.</b> Main simulation comparison. 72 sessions, 24 synthetic spaces, three runs per space. M2 had lower dimension error in 50/72 sessions, equal in 0, and worse in 22. Units are centimetres, degrees and percentages as labelled.</div>
+
+<p><b>Hypothesis test.</b> Both support conditions hold in simulation. Mean dimension error falls by 2.2 cm and median by 3.8 cm, so the metric requirement is met. Clutter falls sharply: extra segments drop from 4.82 to 0.79 per session (−83.6%), orientation error drops from 1.51° to 0.50°, and precision reaches 100% because every fused segment matches some ground-truth wall. The number of predicted segments halves from 8.1 to 4.1, consistent with collapsing three fragments per wall into one. Coverage rises slightly (58.6% to 60.8%) and complete walls rise from 17.0% to 22.9%, but both remain low. Fusion cleans evidence; it does not create it.</p>
+
+<figure>
+  <img src="../out/figures/fig_example.svg" alt="Raw vs fused example">
+  <figcaption><b>Figure 3.</b> Example L-shaped room (L03, run 2). Left: 11 raw anchors, including skewed and fragmented pieces. Right: 6 fused orthogonal walls from the same anchors. Extra segments fall from 7 to 2 and dimension error from 12.4 to 7.1 cm. Some walls are still partial because the anchors did not cover them; no wall is invented.</figcaption>
+</figure>
+
+<h3>5.1 Where it holds and where it breaks</h3>
+<figure>
+  <img src="../out/figures/fig_by_kind.svg" alt="Results by room kind">
+  <figcaption><b>Figure 4.</b> Dimension error by space type. Rectangular and L-shaped rooms are development; corridors are the held-out stress set with more missing walls and larger jitter. Fusion helps in all three groups but corridors remain far worse.</figcaption>
+</figure>
+<p>In rectangular rooms, mean dimension error falls from 10.0 to 7.9 cm and extra segments from 4.53 to 0.58. In L-shaped rooms it falls from 8.3 to 5.9 cm and extra segments from 6.00 to 1.22. In corridors the mean is 18.0 cm for B0 and 15.8 cm for M2, with extra segments falling from 4.22 to 0.78. Corridors are worse for both methods because a missing short wall changes one bounding extent by that wall's full displacement, and the long thin geometry amplifies an angular error into a lateral error. Coverage in corridors is 52.3% for B0 and 54.5% for M2, the lowest of the three groups.</p>
+
+<p>Fusion does not win every session. In 22 of 72 sessions M2 had a larger dimension error than B0. Inspection of the failures points to two causes. First, with only 1–2 walls observed, the bounding box is under-determined; raw clutter can accidentally sit near the true extent while a fused partial wall does not, so B0 wins by luck rather than by geometry. Second, rejecting a low or floating anchor removes a candidate that sometimes extended the raw bounding box toward the true wall, even though it was not a wall. This is the price of a precision-oriented filter. Coverage shows the same trade-off: M2 was higher than B0 in 18 sessions, equal in 14 and lower in 40, even though the mean rose slightly. Raw clutter within the 0.25 m band counts as covered wall, so removing it can lower coverage; the mean rises only where gap closing repairs fragmented walls. Structural clutter is far more consistent: extra segments were lower in all 72 sessions, and orientation error was lower in 71, equal in none, and higher by 0.02° in one (0.98° to 1.00°).</p>
+
+<h3>5.2 Device pilot protocol (separate evidence)</h3>
+<p>Because the simulation cannot represent ARKit's real plane discovery, lighting and motion failures, the app includes a fixed pilot protocol: three spaces (two rectangular rooms and one corridor or low-texture space), two 60–90 s runs per space on the same route, tape-measured width, depth and height, and the same raw-versus-fused export from each run. Captures are pulled locally with <code>devicectl</code> and evaluated by <code>tools/device_eval.py</code>. The pilot is reported separately from the simulation table. At the time of writing, the app and protocol are complete; device numbers are not included in any claim above.</p>
+
+<h2>6 · Discussion and limitations</h2>
+<p><b>What the evidence supports.</b> On simulated anchors with realistic fragmentation, jitter and non-wall planes, the grid/Manhattan fusion reliably converts raw footprints into a compact orthogonal plan and improves median dimension error. The mechanism is visible: merging collinear intervals and snapping corners removes fragments and tilt without changing the measured scale. The strongest result is structural, not metric. Extra segments fall by about five per session, which matters for anyone who has to edit a scanned plan by hand.</p>
+
+<p><b>What it does not support.</b> The experiment does not show that PhantomMap matches weScan or LiDAR accuracy, that it works on every real room, or that it improves wall discovery. Coverage stays near 60% in simulation because missing and partial walls dominate; the real ARKit plane discovery rate reported by Rashid [1] suggests this is optimistic for real phones, not pessimistic. Any claim of "true scale" on a real device must wait for the tape-measured pilot.</p>
+
+<p><b>Simulation threats.</b> The simulator is authored by us. Its noise parameters are grounded in qualitative ARKit behaviour and the scale consistency reported in [1], but they are not fitted to real ARKit telemetry. In particular, anchors are generated as clean line segments with Gaussian perturbations; real ARKit anchors can split, merge, slide along textured regions, disappear on white walls and drift with tracking. The rejection rules are designed around the same failure types that the generator injects (diagonal, low and floating outliers), which likely overstates their benefit. The 72 sessions come from 24 spaces and three seeded runs, so they are not 72 independent rooms. We report paired win counts and avoid p-values. Finally, the bounding-box metric rewards extent, not topology: a plan can have the right extent with wrong internal walls. Coverage and extra segments partly compensate but do not replace a wall-graph edit-distance metric.</p>
+
+<p><b>Method limitations.</b> M2 assumes Manhattan-like geometry. Diagonal walls beyond 15° are rejected, and a non-orthogonal room would lose real walls. A half-height wall below 0.80 m is rejected; an open railing or a low partition is therefore invisible. Room labels, doors, windows, ceiling height maps, multi-floor merging and loop closure are absent. The exported OBJ contains planar wall quads from fused segments, not a watertight or textured mesh; Gaussian-splat rendering (Brush [11]) is a separate offline step and is not part of the pipeline.</p>
+
+<p><b>Why not a neural depth model?</b> MoGe-2 has CoreML ports and could be added on the same grid. Rashid's telemetry shows it gives dense geometry within seconds on non-LiDAR phones, but with a median 9% frame-to-frame scale change. Adding a drifting prior before measuring the geometry-only floor would confound the comparison. The correct next experiment is a three-way comparison on the same captures: ARKit anchors, MoGe-2 depth, and both fused. VGGT or LingBot-Map could serve as an offline upper bound on exported keyframes, not as a live baseline.</p>
+
+<h2>7 · Conclusion</h2>
+<p>PhantomMap shows that a non-LiDAR iPhone already carries enough metric geometry for a live floor-plan sketch: ARKit's VIO poses and vertical plane anchors, projected to the floor and fused with a small deterministic geometric rule. In a controlled simulation of 72 sessions, fusion cut extra segments from 4.82 to 0.79 per session, reduced orientation error from 1.51° to 0.50°, and lowered median dimension error from 8.7 to 4.9 cm, while wall coverage improved only from 58.6% to 60.8% and corridors remained difficult. The honest summary is that cleaning works and discovery is the bottleneck. The prototype, the simulation and the device protocol are released so that the next step, real multi-room phone evaluation with a neural depth prior on the same grid, can be measured rather than asserted.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] M. Rashid. Shared Mobile AR Without Depth Sensors from Monocular Point Maps. arXiv:2611.18679, October 2026 (v2 retitled Co-located Mobile AR from Brief Mutual Sightings of Users, November 2026). https://arxiv.org/abs/2611.18679</p>
+<p>[2] L.-Z. Chen, J. Gao, S. Zhang, Y. Chen, K. L. Cheng, Y. Sun, L. Hu, N. Xue, X. Zhu, Y. Shen, Y. Yao, Y. Xu. LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction. ECCV 2026 (Oral). arXiv:2604.14141. https://arxiv.org/abs/2604.14141 · Project: https://hkust-xulab.com/publications/lingbot-map/ · Code: https://github.com/Robbyant/lingbot-map-v2</p>
+<p>[3] J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, D. Novotny. VGGT: Visual Geometry Grounded Transformer. CVPR 2025 (Best Paper Award). arXiv:2503.11651. https://github.com/facebookresearch/vggt</p>
+<p>[4] G. Baruch, Z. Chen, A. Dehghan, T. Dimry, Y. Feigin, P. Fu, T. Gebauer, B. Joffe, D. Kurz, A. Schwartz, E. Shulman. ARKitScenes: A Diverse Real-World Dataset for 3D Indoor Scene Understanding Using Mobile RGB-D Data. NeurIPS 2021 Datasets and Benchmarks Track. arXiv:2111.08897</p>
+<p>[5] weScan B.V. How accurate is weScan? Checked against 5 million laser measurements. Online accuracy report / white paper, 2026. https://wescan.io/en/accuracy (accessed 17 December 2026). Commercial source, not peer-reviewed.</p>
+<p>[6] weScan B.V. weScan by TiTanAI, App Store listing (version 1.0.5, November 2026). https://apps.apple.com/us/app/wescan-by-titanai/id6815158911 (accessed 17 December 2026).</p>
+<p>[7] J. L. Schönberger and J.-M. Frahm. Structure-from-Motion Revisited. CVPR 2016. J. L. Schönberger, E. Zheng, M. Pollefeys, J.-M. Frahm. Pixelwise View Selection for Unstructured Multi-View Stereo. ECCV 2016. COLMAP: https://github.com/colmap/colmap</p>
+<p>[8] S. Wang, V. Leroy, Y. Cabon, B. Chidlovskii, J. Revaud. DUSt3R: Geometric 3D Vision Made Easy. CVPR 2024. arXiv:2312.14132. https://github.com/naver/dust3r</p>
+<p>[9] Apple Inc. ARKit documentation: ARWorldTrackingConfiguration, ARPlaneAnchor, ARPlaneGeometry. https://developer.apple.com/documentation/arkit (accessed 17 December 2026).</p>
+<p>[10] Microsoft Research. MoGe-2: Accurate Monocular Geometry with Metric Scale and Sharp Details. NeurIPS 2025 (original MoGe: CVPR 2025). arXiv:2507.02546. https://github.com/microsoft/moge · Community CoreML ports: https://huggingface.co/mlboydaisuke/MoGe-2-ViT-B-CoreML (184 MB package, iOS 17+) and https://huggingface.co/TadDesign/tad-moge2-vitb-coreml (accessed 17 December 2026).</p>
+<p>[11] A. Brussee et al. Brush: 3D reconstruction with Gaussian splatting on WebGPU. https://github.com/ArthurBrussee/brush · B. Kerbl et al. 3D Gaussian Splatting for Real-Time Radiance Field Rendering. SIGGRAPH 2023. · A. Guédon and V. Lepetit. SuGaR. CVPR 2024. · B. Huang et al. 2D Gaussian Splatting. SIGGRAPH 2024.</p>
+</div>
+
+<h2>Appendix · Code, data and assistance</h2>
+<div class="columns2">
+  <div>
+    <p><b>Individual contribution (sole author).</b> Problem framing, related-work audit, ARKit Swift app, 2D fusion algorithm, Swift tests, Python reference implementation, simulation harness, evaluation metrics, figures, poster, paper and defence materials. No teammate contributions.</p>
+    <p><b>Data and code availability.</b> All code, simulation outputs, figure sources and documents are at https://github.com/m0vs7n3/phantommap under MIT for original code. No third-party datasets are redistributed. weScan is cited as a public commercial source only; no weScan code, weights, images or branding are used.</p>
+  </div>
+  <div>
+    <p><b>AI assistance disclosure.</b> AI coding and writing assistance was used to draft code, run the simulation, generate figures and edit text. All sources, numbers and code paths were checked against the repository and the cited pages; the author remains responsible for the submission. The course's own assistance disclosure should be completed on the submission form.</p>
+    <p><b>Resources.</b> Apple ARKit (iOS 27 SDK, Xcode 27.3); Python 3 standard library; Chromium/Playwright for PDF rendering. Tool facts and licences in <code>docs/TOOLS.md</code> were checked 17 December 2026.</p>
+  </div>
+</div>
+
+<div class="footer-note">PhantomMap · 230782 · CS1-23 · 4-COV-10-413 · generated 17 Dec 2026 · simulation evidence v1.0</div>
+
+</div>
+</body>
+</html>

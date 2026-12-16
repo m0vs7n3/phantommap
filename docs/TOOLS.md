@@ -1,0 +1,36 @@
+# PhantomMap tool landscape (verified 17 Dec 2026)
+
+The list circulating online mixes capture, offline reconstruction, Gaussian-splat training, meshing, viewers and aerial photogrammetry. None of them is a drop-in phone-only floor-plan engine. This sheet separates what each one actually does, where it runs, and why PhantomMap does or does not use it.
+
+| # | Tool | What it is | Runs live on a non-LiDAR phone? | Licence / status | Role in PhantomMap |
+|---|---|---|---|---|---|
+| 01 | **Brush** (ArthurBrussee/brush) | Rust 3D Gaussian Splatting engine on WebGPU/Burn. Trains from COLMAP or Nerfstudio data and views `.ply` splats on macOS/Windows/Linux, Android and browser. Web build is Chrome/Edge only. | No. It is a splat trainer/viewer, not a capture or tracking stack. iOS is not a listed target. | Apache-2.0 | Not used. Future viewer for offline dense splat models after COLMAP/VGGT training. |
+| 02 | **VGGT** (facebookresearch/vggt) | CVPR 2025 Best Paper. Feed-forward transformer that predicts camera intrinsics/extrinsics, depth, point maps and tracks from one to hundreds of views in seconds. | No. 1B-parameter PyTorch model; runs on CUDA workstations, not 30 fps on phone. | Code commercial-use friendly since Jul 2025; original checkpoint non-commercial; separate commercial checkpoint. | Not used live. Related work explaining the offline feed-forward ceiling. |
+| 03 | **COLMAP** | Industry-standard SfM + MVS pipeline (CLI + GUI). Estimates camera poses and dense geometry from unordered images. | No. Offline batch optimisation; needs a workstation and has no inherent metric scale without a reference. | New BSD | Baseline framing in related work; offline refinement path. |
+| 04 | **DUSt3R** (naver/dust3r) | CVPR 2024. Pairwise point-map transformer for uncalibrated images; global alignment recovers poses and 3D. | No. GPU PyTorch, global optimisation per scene; not real-time. | CC BY-NC-SA 4.0 (non-commercial) | Related work; not used. No metric scale by itself. |
+| 05 | **Nerfstudio** | Modular training framework for NeRF and 3DGS (`splatfacto`) with data parsers and viewer. | No. GPU training workstation. | Apache-2.0 | Not used. |
+| 06 | **gsplat** (nerfstudio-project/gsplat) | Fast CUDA rasteriser/library behind Nerfstudio's 3DGS training; lower VRAM than the original 3DGS code. | No. CUDA. | Apache-2.0 | Not used. |
+| 07 | **SuGaR** (Anttwo/SuGaR) | CVPR 2024. Regularises 3D Gaussians onto surfaces, extracts a mesh with Poisson reconstruction, optional Blender add-on. | No. Offline training, several minutes per scene. | Custom research-oriented licence; check LICENSE before reuse. | Not used. Shows how splats become editable meshes. |
+| 08 | **2D Gaussian Splatting** (hbb1/2d-gaussian-splatting) | SIGGRAPH 2024. Uses 2D oriented surfels and TSDF fusion for surface-accurate mesh extraction. | No. CUDA training and TSDF fusion. | Custom research-oriented licence; check LICENSE. | Not used. |
+| 09 | **SuperSplat** (playcanvas/supersplat) | Browser editor/viewer for 3DGS: crop, prune floaters, inspect, export `.ply`. | No. Desktop browser tool. | MIT | Not used. Post-processing tool for splats, not a floor-plan scanner. |
+| 10 | **Meshroom** (AliceVision) | Node-based photogrammetry GUI: images to textured mesh. | No. Offline workstation. | MPL-2.0 | Not used; classical photogrammetry reference. |
+| 11 | **OpenDroneMap / ODM** | Headless CLI photogrammetry for drone/aerial imagery: point clouds, meshes, elevation maps. | No. Server/desktop batch. | AGPL-3.0 | Not used; aerial mapping, not phone indoor capture. |
+| + | **LingBot-Map** | ECCV 2026 Oral. Streaming geometric-context transformer: anchor + local window + trajectory memory; ~20 FPS at 518×378 on CUDA/FlashInfer; no explicit loop closure; evaluated on outdoor/indoor benchmarks, not endoscopy. | No. The stream runs on a GPU server. Map 2.0 base weights are 4.63 GB (BF16 CUDA, PyTorch 2.8+, FlashInfer); the GCR checkpoint is not in the public release. | Map 1.0 Apache-2.0; Map 2.0 code/weights CC BY-NC 4.0; third-party DINOv3/FAIR terms apply. | Not used live. This was the midterm proposal's backend; removed from the final phone-only scope because it cannot run on-phone. |
+| + | **MoGe-2** | NeurIPS 2025 monocular geometry model for metric point maps, normals and masks (original MoGe: CVPR 2025). Community CoreML ports exist (~184–200 MB; neural-engine frame times measured by port authors at tens to low hundreds of ms depending on variant/device). | Yes, as a candidate add-on; not in PhantomMap v1. | Model MIT (microsoft/MoGe); CoreML ports vary. | Closest research (Rashid 2026) uses it for dense depth. PhantomMap isolates the geometric floor plan without a neural prior; MoGe-2 is the first future-work extension. |
+| + | **ARKit** (Apple) | On-device VIO world tracking, camera frames/intrinsics, sparse feature points, horizontal/vertical plane anchors. No dense scene depth on non-LiDAR phones. | Yes, built in. | Apple proprietary framework. | The actual capture and metric-scale backbone of PhantomMap. |
+| + | **weScan** (wescan.io) | Commercial iOS scanning product. LiDAR scan gives 1.5 cm median difference to laser readings; its "Video, no LiDAR depth" mode reports 3.0 cm median over 1,000 floors / 2,757 readings. | Partial. Its accuracy footnote says the 3.0 cm video test used camera tracking from LiDAR iPhones; phones without LiDAR were not tested. App Store text says non-LiDAR scanning records with the rear camera and gives a floor plan only. | Proprietary, commercial. | Motivation and product comparison only. PhantomMap is a clean-room academic prototype, not a copy of weScan code or weights, and does not claim 3 cm accuracy. |
+
+## The one-minute version for questions
+
+- **SfM/photogrammetry** (COLMAP, Meshroom, ODM) solves offline with bundle adjustment; it is accurate but not live on a phone.
+- **Feed-forward 3D** (VGGT, DUSt3R, LingBot-Map, MoGe-2) learns geometry priors. VGGT/DUSt3R need many views or pairs and GPU; LingBot-Map streams on GPU; MoGe-2 is small enough for a phone but predicts per-frame depth with scale drift.
+- **Gaussian Splatting** (Brush, gsplat, Nerfstudio, SuGaR, 2DGS, SuperSplat) is a scene representation and rendering/training stack, not a metric tracking sensor. Splats look good but are not automatically a floor plan or CAD.
+- **ARKit** gives the one thing that makes a phone-only metric plan possible without LiDAR: VIO poses in metres plus plane anchors. PhantomMap turns those anchors into a clean live vector plan.
+
+## Sources checked
+
+- weScan accuracy page: https://wescan.io/en/accuracy (accessed 17 Dec 2026), footnote 03.
+- weScan App Store listing: https://apps.apple.com/us/app/wescan-by-titanai/id6815158911 (accessed 17 Dec 2026).
+- Rashid, *Shared Mobile AR Without Depth Sensors from Monocular Point Maps*, arXiv:2611.18679, Oct 2026.
+- LingBot-Map, arXiv:2604.14141; project page hkust-xulab.com/publications/lingbot-map; Robbyant/lingbot-map-v2 licence notes.
+- VGGT repo README and licence notes; DUSt3R repo README/licence; COLMAP README/licence; Brush README; SuGaR and 2DGS READMEs; gsplat/Nerfstudio licence summaries; SuperSplat, Meshroom, ODM licence summaries; MoGe-2 CoreML ports.

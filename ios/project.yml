@@ -1,0 +1,51 @@
+name: PhantomMap
+options:
+  bundleIdPrefix: com.johan
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    DEVELOPMENT_TEAM: QZF79SD4UY
+    CODE_SIGN_STYLE: Automatic
+targets:
+  PhantomMap:
+    type: application
+    platform: iOS
+    sources:
+      - path: PhantomMap
+    info:
+      path: PhantomMap/Info.plist
+      properties:
+        CFBundleDisplayName: PhantomMap
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: "PhantomMap uses the rear camera and ARKit motion tracking to sketch a floor plan on this device. Nothing is uploaded."
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        UILaunchScreen:
+          UIColorName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cvfinals.stream3dcapture
+        PRODUCT_NAME: PhantomMap
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+
+  PhantomMapTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PhantomMapTests
+    dependencies:
+      - target: PhantomMap
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
