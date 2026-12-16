@@ -1,0 +1,7 @@
+{
+  "rooms": [
+    {"id": "roomA", "name": "Bedroom / rectangular room", "width_m": 3.42, "depth_m": 4.18, "height_m": 2.70, "condition": "normal light, textured walls", "notes": "measure with tape"},
+    {"id": "roomB", "name": "Second rectangular room", "width_m": 4.05, "depth_m": 3.60, "height_m": 2.70, "condition": "normal light", "notes": "measure with tape"},
+    {"id": "corridor", "name": "Hallway / low-texture space (held-out stress)", "width_m": 1.90, "depth_m": 5.40, "height_m": 2.70, "condition": "low texture", "notes": "measure with tape"}
+  ]
+}

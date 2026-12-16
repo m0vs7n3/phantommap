@@ -107,7 +107,7 @@ The full protocol is in `docs/CAPTURE_GUIDE.md`. Short version:
 - 3 spaces: two rectangular rooms plus one corridor or low-texture space (held-out stress).
 - 2 runs per space, same route, 60–90 s each.
 - Tape-measure width, depth and height in cm per space; record wall lengths if easy.
-- Export sessions, pull them to the Mac, and run `python3 tools/device_eval.py <scans-dir> <ground_truth.json>` once session files exist. (The device evaluator is added with the pilot; simulation metrics are computed by `simulate_eval.py`.)
+- Export sessions, pull them to the Mac, fill `data/templates/ground_truth.template.json` and `labels.template.json`, and run `python3 tools/device_eval.py <scans-dir> <ground_truth.json> <labels.json>`. Simulation metrics are computed by `simulate_eval.py`.
 
 ## Licences and credits
 
