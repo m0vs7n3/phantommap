@@ -88,7 +88,7 @@ and `ground_truth.json`:
 Then:
 
 ```bash
-python3 tools/device_eval.py ~/Documents/phantommap-finals/device_scans/scans \
+python3 tools/device_eval.py ~/Documents/phantommap-finals/device_scans \
   ~/Documents/phantommap-finals/ground_truth.json \
   ~/Documents/phantommap-finals/labels.json
 ```
